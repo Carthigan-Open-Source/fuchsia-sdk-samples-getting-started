@@ -1,0 +1,4 @@
+[submodule "third_party/googletest"]
+	path = third_party/googletest
+	url = https://fuchsia.googlesource.com/third_party/github.com/google/googletest
+	branch = sandbox/fuchsia_bazel_sdk

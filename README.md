@@ -5,7 +5,13 @@ Fuchsia samples using only the Fuchsia SDK.
 
 ## Requirements
 
-Install a recent version of Bazel by following the instructions at https://bazel.build/install
+1. Install a recent version of Bazel by following the instructions at https://bazel.build/install
+
+2. Make sure this repository has the required submodules:
+
+  ```
+  git submodule update --recursive --init
+  ```
 
 ## Build and package the samples
 
@@ -21,10 +27,10 @@ Now the repository is ready to build the samples.
 
 2. Fetch an emulator image and start an emulator
 
-```
-tools/ffx product-bundle get workstation.qemu-x64
-tools/ffx emu start --net tap workstation.qemu-x64
-```
+  ```
+  tools/ffx product-bundle get workstation.qemu-x64
+  tools/ffx emu start --net tap workstation.qemu-x64
+  ```
 
 3. Register the samples package repository
 
@@ -39,7 +45,7 @@ tools/ffx emu start --net tap workstation.qemu-x64
   tools/ffx log
   ```
 
-4. Test a hello world component
+4. Run the hello world component
 
   ```
   tools/ffx component run fuchsia-pkg://fuchsiasamples.com/hello_world#meta/hello_world.cm --recreate

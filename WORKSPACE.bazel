@@ -45,3 +45,13 @@ fuchsia_clang_repository(
         "mac": "fb9e478d18f35d0a9bb186138a85cf7ef5f9078fbf432fc3ad8f0660b233b3b4",
     },
 )
+
+# gTest.
+local_repository(
+    name = "com_google_googletest",
+    path = "third_party/googletest",
+    repo_mapping = {
+        "@fuchsia_sdk": "@fuchsia_sdk_dynamic",
+    },
+)
+

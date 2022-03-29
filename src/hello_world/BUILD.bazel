@@ -3,6 +3,7 @@ load(
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
+    "fuchsia_test_component",
 )
 
 cc_binary(
@@ -50,5 +51,71 @@ fuchsia_package(
     visibility = ["//visibility:public"],
     deps = [
         ":component",
+    ],
+)
+
+cc_test(
+    name = "host_test",
+    size = "small",
+    srcs = ["hello_test.cc"],
+)
+
+cc_test(
+    name = "hello_test",
+    size = "small",
+    srcs = ["hello_test.cc"],
+    deps = [
+        "@fuchsia_sdk_dynamic//pkg/fdio",
+        "@fuchsia_sdk_dynamic//pkg/syslog",
+    ],
+)
+
+cc_test(
+    name = "host_gtest",
+    size = "small",
+    srcs = ["hello_gtest.cc"],
+    deps = ["@com_google_googletest//:gtest_main"],
+)
+
+cc_test(
+    name = "hello_gtest",
+    size = "small",
+    srcs = ["hello_gtest.cc"],
+    deps = [
+        "@com_google_googletest//:gtest_main",
+        "@fuchsia_sdk_dynamic//pkg/fdio",
+        "@fuchsia_sdk_dynamic//pkg/syslog",
+    ],
+)
+
+fuchsia_test_component(
+    name = "test_component",
+    is_gtest = False,
+    test_name = "hello_test",
+    deps = [
+        ":common_libs",
+        ":hello_test",
+        "@fuchsia_clang//:dist",
+    ],
+)
+
+fuchsia_test_component(
+    name = "gtest_component",
+    test_name = "hello_gtest",
+    deps = [
+        ":common_libs",
+        ":hello_gtest",
+        "@fuchsia_clang//:dist",
+    ],
+)
+
+fuchsia_package(
+    name = "test_pkg",
+    package_name = "hello_test",
+    testonly = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":gtest_component",
+        ":test_component",
     ],
 )
