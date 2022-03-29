@@ -60,23 +60,33 @@ Now the repository is ready to build the samples.
    tools/ffx target repository register -r fuchsiasamples.com
    ```
 
-3. (optional) watch the device log in a separate window
+4. (optional) watch the device log in a separate window
 
    ```
    tools/ffx log
    ```
 
-4. Run the hello world component
+5. Run a hello world component
 
    ```
    tools/ffx component run fuchsia-pkg://fuchsiasamples.com/hello_world#meta/hello_world.cm --recreate
    ```
 
    Watch in the log that the message "Hello, World!" is printed. Modify the
-   Hello world message in src/hello_world/hello_world.cc, repeat steps 1, 2 and 4,
+   Hello world message in [src/hello_world/hello_world.cc](src/hello_world/hello_world.cc), repeat steps 1 and 3,
    and see that the log shows the new message.
 
-5. Run tests 
+6. Run the echo sample
+
+   ```
+   tools/ffx component run fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm --recreate
+   ```
+
+   Watch in the log that the message "Hello, Alice, Bob, Spot!" is printed.
+   Modify the FAVORITE_ANIMAL environment variable in [src/echo/meta/echo.cml](src/echo/meta/echo.cml),
+   repeat steps 1 and 3 and see that the log shows the new message.
+
+7. Run tests 
 
    ```
    tools/ffx test run fuchsia-pkg://fuchsiasamples.com/hello_test#meta/hello_test.cm 
