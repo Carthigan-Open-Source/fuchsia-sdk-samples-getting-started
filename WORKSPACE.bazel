@@ -1,0 +1,47 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load("@bazel_tools//tools/build_defs/repo:git.bzl", "git_repository")
+
+git_repository(
+    name = "rules_fuchsia",
+    remote = "https://fuchsia.googlesource.com/sdk-integration",
+
+    # commit = "dfabb620d85320f30c5bea3ca8abd278d65cfae5",
+    # TODO: use a release tag or a specific commit hash to ensure
+    # hermeciticy and reproductability.
+    branch = "main",
+
+    patch_cmds = ["rm -R tools", "mv bazel_rules_fuchsia/* ."],
+)
+
+load(
+    "@rules_fuchsia//fuchsia:deps.bzl",
+    "fuchsia_clang_repository",
+    "fuchsia_sdk_repository",
+    "rules_fuchsia_deps",
+)
+
+rules_fuchsia_deps()
+
+fuchsia_sdk_repository(
+    name = "fuchsia_sdk_dynamic",
+    cipd_tag = "version:7.20220314.3.3",
+    sha256 = {
+        "linux": "11ef4e5f6a3a3c51288c53173dbe8175e43ef37c5f14be654c1329cd7be03f55",
+        "mac": "e0aa597e9959165654c0dd295c54f4ad20b6a88b8b0ec8270c5e31012cb0b58f",
+    },
+)
+
+register_toolchains("@fuchsia_sdk_dynamic//:fuchsia_toolchain_sdk")
+
+fuchsia_clang_repository(
+    name = "fuchsia_clang",
+    cipd_tag = "git_revision:c9e46219f38da5c3fbfe41012173dc893516826e",
+    sdk_root_label = "@fuchsia_sdk_dynamic",
+    sha256 = {
+        "linux": "573ebb62fc5cd9d2357be630cc079fa97b028cd99e2e87132dcd8be31c425984",
+        "mac": "fb9e478d18f35d0a9bb186138a85cf7ef5f9078fbf432fc3ad8f0660b233b3b4",
+    },
+)
