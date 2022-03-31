@@ -4,3 +4,4 @@ bazel-bin
 bazel-out
 bazel-getting-started
 bazel-testlogs
+product_bundle_pkgs

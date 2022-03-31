@@ -5,7 +5,8 @@ Fuchsia samples using only the Fuchsia SDK.
 
 ## Requirements
 
-1. Install a recent version of Bazel by following the instructions at https://bazel.build/install
+1. Install a recent version of Bazel by following the instructions at https://bazel.build/install.
+   In some Linux distributions, `sudo apt-get install bazel` should be enough.
 
 2. Make sure this repository has the required submodules:
 
@@ -13,7 +14,7 @@ Fuchsia samples using only the Fuchsia SDK.
   git submodule update --recursive --init
   ```
 
-## Build and package the samples
+## Build, run and test the samples
 
 Now the repository is ready to build the samples.
 
@@ -31,6 +32,17 @@ Now the repository is ready to build the samples.
   tools/ffx product-bundle get workstation.qemu-x64
   tools/ffx emu start --net tap workstation.qemu-x64
   ```
+
+  Note: product-bundle currently does not downloaded the ephemeral packages,
+  including the test_manager package that is needed to run tests.
+  Temporarily, you need to perform the extra instructions below:
+
+  ```
+  mkdir -p product_bundle_pkgs && gsutil cat gs://fuchsia/development/$(tools/ffx sdk version)/packages/workstation.qemu-x64-release.tar.gz | tar xzf - -C product_bundle_pkgs
+  tools/ffx repository add-from-pm -r fuchsia.com product_bundle_pkgs/amber-files
+  tools/ffx target repository register -r fuchsia.com
+  ```
+
 
 3. Register the samples package repository
 
@@ -55,3 +67,8 @@ Now the repository is ready to build the samples.
   Hello world message in src/hello_world/hello_world.cc, repeat steps 1, 2 and 4,
   and see that the log shows the new message.
 
+5. Run tests 
+
+  ```
+  tools/ffx test run fuchsia-pkg://fuchsiasamples.com/hello_test#meta/hello_test.cm 
+  ```
