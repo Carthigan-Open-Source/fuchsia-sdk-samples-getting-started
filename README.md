@@ -5,7 +5,7 @@ Fuchsia samples using only the Fuchsia SDK.
 
 ## Requirements
 
-1. Install a recent version of Bazel by following the instructions at https://bazel.build/install.
+1. Install Bazel version 4.x or later by following the instructions at https://bazel.build/install.
    In some Linux distributions, `sudo apt-get install bazel` should be enough.
 
 2. Make sure this repository has the required submodules:
