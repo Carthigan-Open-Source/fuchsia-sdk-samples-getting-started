@@ -10,9 +10,18 @@ Fuchsia samples using only the Fuchsia SDK.
 
 2. Make sure this repository has the required submodules:
 
-  ```
-  git submodule update --recursive --init
-  ```
+   ```
+   git submodule update --recursive --init
+   ```
+
+3. Ensure that there are Fuchsia SSH keys in your host machine. You will need
+   them for running the Fuchsia emulator.
+
+   ```
+    [[ -f "${HOME}/.ssh/fuchsia_ed25519" ]] || ssh-keygen -P "" -t ed25519 -f "${HOME}/.ssh/fuchsia_ed25519" -C "${USER}@$(hostname -f) Shared SSH Key for Fuchsia"
+
+    [[ -f "${HOME}/.ssh/fuchsia_authorized_keys" ]] || ssh-keygen -y -f "${HOME}/.ssh/fuchsia_ed25519" > "${HOME}/.ssh/fuchsia_authorized_keys"
+   ```
 
 ## Build, run and test the samples
 
@@ -20,55 +29,55 @@ Now the repository is ready to build the samples.
 
 1. Build the samples:
 
-  ```
-  bazel build --config=fuchsia_x64 src:samples_repository
-  ```
+   ```
+   bazel build --config=fuchsia_x64 src:samples_repository
+   ```
 
-  This command will build all the samples and make them available as packages on a local Fuchsia repository.
+   This command will build all the samples and make them available as packages on a local Fuchsia repository.
 
 2. Fetch an emulator image and start an emulator
 
-  ```
-  tools/ffx product-bundle get workstation.qemu-x64
-  tools/ffx emu start --net tap workstation.qemu-x64
-  ```
+   ```
+   tools/ffx product-bundle get workstation.qemu-x64
+   tools/ffx emu start --net tap workstation.qemu-x64
+   ```
 
-  Note: product-bundle currently does not downloaded the ephemeral packages,
-  including the test_manager package that is needed to run tests.
-  Temporarily, you need to perform the extra instructions below:
+   Note: product-bundle currently does not download the ephemeral packages,
+   including the test_manager package that is needed to run tests.
+   Temporarily, you need to perform the extra instructions below:
 
-  ```
-  mkdir -p product_bundle_pkgs && gsutil cat gs://fuchsia/development/$(tools/ffx sdk version)/packages/workstation.qemu-x64-release.tar.gz | tar xzf - -C product_bundle_pkgs
-  tools/ffx repository add-from-pm -r fuchsia.com product_bundle_pkgs/amber-files
-  tools/ffx target repository register -r fuchsia.com
-  ```
+   ```
+   mkdir -p product_bundle_pkgs && gsutil cat gs://fuchsia/development/$(tools/ffx sdk version)/packages/workstation.qemu-x64-release.tar.gz | tar xzf - -C product_bundle_pkgs
+   tools/ffx repository add-from-pm -r fuchsia.com product_bundle_pkgs/amber-files
+   tools/ffx target repository register -r fuchsia.com
+   ```
 
 
 3. Register the samples package repository
 
-  ```
-  tools/ffx repository add-from-pm -r fuchsiasamples.com bazel-bin/src/fuchsiasamples.com.repo
-  tools/ffx target repository register -r fuchsiasamples.com
-  ```
+   ```
+   tools/ffx repository add-from-pm -r fuchsiasamples.com bazel-bin/src/fuchsiasamples.com.repo
+   tools/ffx target repository register -r fuchsiasamples.com
+   ```
 
 3. (optional) watch the device log in a separate window
 
-  ```
-  tools/ffx log
-  ```
+   ```
+   tools/ffx log
+   ```
 
 4. Run the hello world component
 
-  ```
-  tools/ffx component run fuchsia-pkg://fuchsiasamples.com/hello_world#meta/hello_world.cm --recreate
-  ```
+   ```
+   tools/ffx component run fuchsia-pkg://fuchsiasamples.com/hello_world#meta/hello_world.cm --recreate
+   ```
 
-  Watch in the log that the message "Hello, World!" is printed. Modify the
-  Hello world message in src/hello_world/hello_world.cc, repeat steps 1, 2 and 4,
-  and see that the log shows the new message.
+   Watch in the log that the message "Hello, World!" is printed. Modify the
+   Hello world message in src/hello_world/hello_world.cc, repeat steps 1, 2 and 4,
+   and see that the log shows the new message.
 
 5. Run tests 
 
-  ```
-  tools/ffx test run fuchsia-pkg://fuchsiasamples.com/hello_test#meta/hello_test.cm 
-  ```
+   ```
+   tools/ffx test run fuchsia-pkg://fuchsiasamples.com/hello_test#meta/hello_test.cm 
+   ```
