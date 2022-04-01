@@ -9,11 +9,13 @@ load(
 
 fuchsia_package_repository(
     name = "samples_repository",
-    repo_name = "fuchsiasamples.com",
     testonly = True,
+    repo_name = "fuchsiasamples.com",
     deps = [
+        "//src/echo:pkg",
         "//src/hello_world:pkg",
         "//src/hello_world:test_pkg",
-        "//src/echo:pkg",
-    ]
+        "//src/routing:pkg",
+        "//src/routing:test_pkg",
+    ],
 )

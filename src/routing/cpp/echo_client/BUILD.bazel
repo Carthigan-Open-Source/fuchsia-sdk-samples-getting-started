@@ -1,0 +1,68 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load(
+    "@rules_fuchsia//fuchsia:defs.bzl",
+    "fuchsia_component",
+    "fuchsia_component_manifest",
+    "fuchsia_package",
+    "fuchsia_test_component",
+)
+
+cc_binary(
+    name = "echo_client_cpp",
+    srcs = [
+        "main.cc",
+    ],
+    deps = [
+        "//src/routing/fidl:fidl.examples.routing.echo.fidl_cc",
+        "@fuchsia_sdk//pkg/async-default",
+        "@fuchsia_sdk//pkg/async-loop",
+        "@fuchsia_sdk//pkg/async-loop-cpp",
+        "@fuchsia_sdk//pkg/async-loop-default",
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/sys_cpp",
+        "@fuchsia_sdk//pkg/syslog",
+    ],
+)
+
+filegroup(
+    name = "common_libs",
+    srcs = [
+        "@fuchsia_sdk//:arch/x64/lib/libasync-default.so",
+        "@fuchsia_sdk//:arch/x64/lib/libfdio.so",
+        "@fuchsia_sdk//:arch/x64/lib/libsyslog.so",
+        "@fuchsia_sdk//:arch/x64/sysroot/dist/lib/ld.so.1",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+fuchsia_component_manifest(
+    name = "manifest",
+    src = "meta/echo_client.cml",
+    component_name = "echo_client_component",
+    includes = ["@fuchsia_sdk//pkg/syslog:client.shard.cml"],
+)
+
+fuchsia_component(
+    name = "echo_client_component",
+    component_name = "echo_client_component",
+    content = {
+        ":echo_client_cpp": "bin/echo_client_cpp",
+        "@fuchsia_clang//:dist": "lib/",
+        ":common_libs": "lib/",
+        "@fuchsia_sdk//pkg/syslog": "lib/",
+        "@fuchsia_sdk//pkg/fdio": "lib/",
+        "@fuchsia_sdk//pkg/sys_cpp": "lib/",
+        "@fuchsia_sdk//pkg/async-default": "lib/",
+        "@fuchsia_sdk//pkg/async-loop": "lib/",
+        "@fuchsia_sdk//pkg/async-loop-cpp": "lib/",
+        "@fuchsia_sdk//pkg/async-loop-default": "lib/",
+        ":manifest": "meta/echo_client.cm",
+    },
+    manifest = ":manifest",
+    visibility = ["//visibility:public"],
+    deps = [
+    ],
+)

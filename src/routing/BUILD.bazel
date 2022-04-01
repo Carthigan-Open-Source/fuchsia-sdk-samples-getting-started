@@ -1,0 +1,64 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load(
+    "@rules_fuchsia//fuchsia:defs.bzl",
+    "fuchsia_component",
+    "fuchsia_component_manifest",
+    "fuchsia_package",
+    "fuchsia_test_component",
+)
+
+fuchsia_component_manifest(
+    name = "manifest",
+    src = "meta/echo_realm.cml",
+    component_name = "echo_realm",
+)
+
+filegroup(
+    name = "common_libs",
+    srcs = [
+        "@fuchsia_sdk//:arch/x64/sysroot/dist/lib/ld.so.1",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+fuchsia_component(
+    name = "echo_realm",
+    component_name = "echo_realm",
+    content = {
+        "@fuchsia_clang//:dist": "lib/",
+        ":common_libs": "lib/",
+        "@fuchsia_sdk//pkg/syslog": "lib/",
+        "@fuchsia_sdk//pkg/fdio": "lib/",
+        "@fuchsia_sdk//pkg/sys_cpp": "lib/",
+        "@fuchsia_sdk//pkg/sys_inspect_cpp": "lib/",
+    },
+    manifest = ":manifest",
+    visibility = ["//visibility:public"],
+    deps = [
+    ],
+)
+
+fuchsia_package(
+    name = "pkg",
+    package_name = "components_routing_example",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":echo_realm",
+        "//src/routing/cpp/echo_client:echo_client_component",
+        "//src/routing/cpp/echo_server:echo_server_component",
+    ],
+)
+
+fuchsia_package(
+    name = "test_pkg",
+    package_name = "echo_integration_test",
+    testonly = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "//src/routing/cpp/echo_server:echo_server_component",
+        "//src/routing/integration_tests:echo_integration_test_component",
+    ],
+)

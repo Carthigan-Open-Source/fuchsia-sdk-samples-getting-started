@@ -1,0 +1,44 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+{
+    // [START_EXCLUDE]
+    include: [
+        "//pkg/syslog/client.shard.cml",
+    ],
+
+    // Information about the program to run.
+    program: {
+        // Use the built-in ELF runner.
+        runner: "elf",
+
+        // The binary to run for this component.
+        binary: "bin/echo_server_cpp",
+    },
+
+    // Capabilities provided by this component.
+    capabilities: [
+        { protocol: "fidl.examples.routing.echo.Echo" },
+        {
+            // These are needed for Inspect to work
+            directory: "diagnostics",
+            rights: [ "connect" ],
+            path: "/diagnostics",
+        },
+    ],
+    expose: [
+        {
+            protocol: "fidl.examples.routing.echo.Echo",
+            from: "self",
+        },
+        {
+            // These are needed for Inspect to work
+            directory: "diagnostics",
+            from: "self",
+            to: "framework",
+        },
+    ],
+}
+
+// [END example_snippet]

@@ -44,6 +44,7 @@ Now the repository is ready to build the samples.
 
    Note: product-bundle currently does not download the ephemeral packages,
    including the test_manager package that is needed to run tests.
+   Also, if you see any errors related to gsutil, you may need to [authenticate](https://cloud.google.com/storage/docs/authentication) first.
    Temporarily, you need to perform the extra instructions below:
 
    ```
