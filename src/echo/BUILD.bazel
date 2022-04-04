@@ -4,55 +4,42 @@
 
 load(
     "@rules_fuchsia//fuchsia:defs.bzl",
+    "fuchsia_cc_binary",
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
 )
 
-cc_binary(
+fuchsia_cc_binary(
     name = "echo_example",
     srcs = [
-        "main.cc",
         "echo_component.cc",
-        "echo_component.h"
+        "echo_component.h",
+        "main.cc",
     ],
     deps = [
-        "@fuchsia_sdk_dynamic//pkg/syslog",
         "@fuchsia_sdk_dynamic//pkg/fdio",
+        "@fuchsia_sdk_dynamic//pkg/syslog",
     ],
 )
 
 fuchsia_component_manifest(
     name = "manifest",
-    component_name = "echo",
     src = "meta/echo.cml",
+    component_name = "echo",
     includes = ["@fuchsia_sdk_dynamic//pkg/syslog:client.shard.cml"],
-)
-
-filegroup(
-    name = "common_libs",
-    srcs = [
-        "@fuchsia_sdk_dynamic//:arch/x64/sysroot/dist/lib/ld.so.1",
-    ],
-    visibility = ["//visibility:public"],
 )
 
 fuchsia_component(
     name = "component",
     component_name = "echo",
     content = {
-        ":echo_example": "bin/echo_example",
         # below is a workaround for 'component_name' not working
         ":manifest": "meta/echo.cm",
-        "@fuchsia_clang//:dist": "lib/",
-        ":common_libs": "lib/",
     },
-    deps = [
-        "@fuchsia_sdk_dynamic//pkg/syslog",
-        "@fuchsia_sdk_dynamic//pkg/fdio",
-    ],
     manifest = ":manifest",
     visibility = ["//visibility:public"],
+    deps = [":echo_example"],
 )
 
 fuchsia_package(
