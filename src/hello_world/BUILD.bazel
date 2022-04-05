@@ -12,7 +12,6 @@ fuchsia_cc_binary(
     srcs = [
         "hello_world.cc",
     ],
-    sdk_root_label = "@fuchsia_sdk",
     deps = [
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/syslog",
