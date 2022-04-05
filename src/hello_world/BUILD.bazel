@@ -12,17 +12,17 @@ fuchsia_cc_binary(
     srcs = [
         "hello_world.cc",
     ],
-    sdk_root_label = "@fuchsia_sdk_dynamic",
+    sdk_root_label = "@fuchsia_sdk",
     deps = [
-        "@fuchsia_sdk_dynamic//pkg/fdio",
-        "@fuchsia_sdk_dynamic//pkg/syslog",
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/syslog",
     ],
 )
 
 fuchsia_component_manifest(
     name = "manifest",
     src = "meta/hello_world.cml",
-    includes = ["@fuchsia_sdk_dynamic//pkg/syslog:client.shard.cml"],
+    includes = ["@fuchsia_sdk//pkg/syslog:client.shard.cml"],
 )
 
 fuchsia_component(
@@ -51,8 +51,8 @@ cc_test(
     size = "small",
     srcs = ["hello_test.cc"],
     deps = [
-        "@fuchsia_sdk_dynamic//pkg/fdio",
-        "@fuchsia_sdk_dynamic//pkg/syslog",
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/syslog",
     ],
 )
 
@@ -69,15 +69,15 @@ cc_test(
     srcs = ["hello_gtest.cc"],
     deps = [
         "@com_google_googletest//:gtest_main",
-        "@fuchsia_sdk_dynamic//pkg/fdio",
-        "@fuchsia_sdk_dynamic//pkg/syslog",
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/syslog",
     ],
 )
 
 filegroup(
     name = "common_libs",
     srcs = [
-        "@fuchsia_sdk_dynamic//:arch/x64/sysroot/dist/lib/ld.so.1",
+        "@fuchsia_sdk//:arch/x64/sysroot/dist/lib/ld.so.1",
     ],
     visibility = ["//visibility:public"],
 )

@@ -18,8 +18,8 @@ fuchsia_cc_binary(
         "main.cc",
     ],
     deps = [
-        "@fuchsia_sdk_dynamic//pkg/fdio",
-        "@fuchsia_sdk_dynamic//pkg/syslog",
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/syslog",
     ],
 )
 
@@ -27,7 +27,7 @@ fuchsia_component_manifest(
     name = "manifest",
     src = "meta/echo.cml",
     component_name = "echo",
-    includes = ["@fuchsia_sdk_dynamic//pkg/syslog:client.shard.cml"],
+    includes = ["@fuchsia_sdk//pkg/syslog:client.shard.cml"],
 )
 
 fuchsia_component(
