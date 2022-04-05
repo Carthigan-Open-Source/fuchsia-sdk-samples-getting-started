@@ -28,7 +28,7 @@ Start the client component instance by passing its moniker to
 $ tools/ffx component start /core/ffx-laboratory:echo_realm/echo_client
 ```
 
-When the above command is run, you can see the following output with `fx log`:
+When the above command is run, you can see the following output with `tools/ffx log --filter echo_client`:
 
 ```
 [echo_client] INFO: Server response: Hello Fuchsia!
@@ -40,7 +40,7 @@ Integration tests for echo server are available in the `echo_integration_test`
 package. Use the `ffx test run` command to run the tests on a target device:
 
 ```bash
-$ ffx test run fuchsia-pkg://fuchsiasamples.com/echo_integration_test#meta/echo_integration_test.cm
+$ tools/ffx test run fuchsia-pkg://fuchsiasamples.com/echo_integration_test#meta/echo_integration_test.cm
 ```
 
 You should see the integration tests execute and pass:

@@ -85,12 +85,32 @@ Now the repository is ready to build the samples.
    tools/ffx component run fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm --recreate
    ```
 
-   Watch in the log that the message "Hello, Alice, Bob, Spot!" is printed.
+   Watch the message "Hello, Alice, Bob, Spot!" in the log.
    Modify the FAVORITE_ANIMAL environment variable in [src/echo/meta/echo.cml](src/echo/meta/echo.cml),
    repeat steps 1 and 3 and see that the log shows the new message.
 
-7. Run tests 
+7. Run unit tests for the hello world sample
 
    ```
-   tools/ffx test run fuchsia-pkg://fuchsiasamples.com/hello_test#meta/hello_test.cm 
+   tools/ffx test run fuchsia-pkg://fuchsiasamples.com/hello_test#meta/hello_gtest.cm
    ```
+
+8. Run the routing sample
+
+   ```
+   tools/ffx component create /core/ffx-laboratory:echo_realm fuchsia-pkg://fuchsiasamples.com/components_routing_example#meta/echo_realm.cm
+   tools/ffx component start /core/ffx-laboratory:echo_realm/echo_client
+   ```
+
+   Watch the message "Server response: Hello Fuchsia!" in the log:
+
+   ```
+   tools/ffx log --filter echo_client
+   ```
+
+9. Run integration tests for the routing sample
+
+   ```
+   tools/ffx test run fuchsia-pkg://fuchsiasamples.com/echo_integration_test#meta/echo_integration_test.cm
+   ```
+

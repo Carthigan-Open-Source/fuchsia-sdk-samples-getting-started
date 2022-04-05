@@ -16,25 +16,9 @@ fuchsia_component_manifest(
     component_name = "echo_realm",
 )
 
-filegroup(
-    name = "common_libs",
-    srcs = [
-        "@fuchsia_sdk//:arch/x64/sysroot/dist/lib/ld.so.1",
-    ],
-    visibility = ["//visibility:public"],
-)
-
 fuchsia_component(
     name = "echo_realm",
     component_name = "echo_realm",
-    content = {
-        "@fuchsia_clang//:dist": "lib/",
-        ":common_libs": "lib/",
-        "@fuchsia_sdk//pkg/syslog": "lib/",
-        "@fuchsia_sdk//pkg/fdio": "lib/",
-        "@fuchsia_sdk//pkg/sys_cpp": "lib/",
-        "@fuchsia_sdk//pkg/sys_inspect_cpp": "lib/",
-    },
     manifest = ":manifest",
     visibility = ["//visibility:public"],
     deps = [

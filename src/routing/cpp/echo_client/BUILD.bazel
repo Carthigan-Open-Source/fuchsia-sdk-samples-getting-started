@@ -4,13 +4,12 @@
 
 load(
     "@rules_fuchsia//fuchsia:defs.bzl",
+    "fuchsia_cc_binary",
     "fuchsia_component",
     "fuchsia_component_manifest",
-    "fuchsia_package",
-    "fuchsia_test_component",
 )
 
-cc_binary(
+fuchsia_cc_binary(
     name = "echo_client_cpp",
     srcs = [
         "main.cc",
@@ -27,17 +26,6 @@ cc_binary(
     ],
 )
 
-filegroup(
-    name = "common_libs",
-    srcs = [
-        "@fuchsia_sdk//:arch/x64/lib/libasync-default.so",
-        "@fuchsia_sdk//:arch/x64/lib/libfdio.so",
-        "@fuchsia_sdk//:arch/x64/lib/libsyslog.so",
-        "@fuchsia_sdk//:arch/x64/sysroot/dist/lib/ld.so.1",
-    ],
-    visibility = ["//visibility:public"],
-)
-
 fuchsia_component_manifest(
     name = "manifest",
     src = "meta/echo_client.cml",
@@ -48,21 +36,9 @@ fuchsia_component_manifest(
 fuchsia_component(
     name = "echo_client_component",
     component_name = "echo_client_component",
-    content = {
-        ":echo_client_cpp": "bin/echo_client_cpp",
-        "@fuchsia_clang//:dist": "lib/",
-        ":common_libs": "lib/",
-        "@fuchsia_sdk//pkg/syslog": "lib/",
-        "@fuchsia_sdk//pkg/fdio": "lib/",
-        "@fuchsia_sdk//pkg/sys_cpp": "lib/",
-        "@fuchsia_sdk//pkg/async-default": "lib/",
-        "@fuchsia_sdk//pkg/async-loop": "lib/",
-        "@fuchsia_sdk//pkg/async-loop-cpp": "lib/",
-        "@fuchsia_sdk//pkg/async-loop-default": "lib/",
-        ":manifest": "meta/echo_client.cm",
-    },
+    deps = [
+        ':echo_client_cpp',
+    ],
     manifest = ":manifest",
     visibility = ["//visibility:public"],
-    deps = [
-    ],
 )
