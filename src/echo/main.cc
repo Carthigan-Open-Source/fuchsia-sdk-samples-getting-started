@@ -2,14 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// [START imports]
+#include <lib/syslog/global.h>
+
 #include <cstdlib>
 #include <iostream>
 #include <string>
-#include <unistd.h>
+// [END imports]
 
-#include <lib/syslog/global.h>
 #include "echo_component.h"
 
+// [START main]
 int main(int argc, const char* argv[], char* envp[]) {
   // Read program arguments, and exclude the binary name in argv[0]
   std::vector<std::string> arguments;
@@ -25,11 +28,7 @@ int main(int argc, const char* argv[], char* envp[]) {
   }
 
   // Print a greeting to syslog
-  // FX_LOGS(INFO) << "Hello, " << echo::greeting(arguments) << "!" <<
-  // std::endl;
-  std::string output = "Hello, ";
-  output += echo::greeting(arguments);
-  FX_LOG(INFO, NULL, output.c_str());
-  sleep(1);
+  std::cout << "Hello, " << echo::greeting(arguments) << "!" << std::endl;
   return 0;
 }
+// [END main]

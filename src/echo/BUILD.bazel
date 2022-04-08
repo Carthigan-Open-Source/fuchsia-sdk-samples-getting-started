@@ -8,8 +8,10 @@ load(
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
+    "fuchsia_test_component",
 )
 
+#[START echo]
 fuchsia_cc_binary(
     name = "echo_example",
     srcs = [
@@ -33,10 +35,6 @@ fuchsia_component_manifest(
 fuchsia_component(
     name = "component",
     component_name = "echo",
-    content = {
-        # below is a workaround for 'component_name' not working
-        ":manifest": "meta/echo.cm",
-    },
     manifest = ":manifest",
     visibility = ["//visibility:public"],
     deps = [":echo_example"],
@@ -50,3 +48,52 @@ fuchsia_package(
         "//src/echo:component",
     ],
 )
+#[END echo]
+
+#[START unittest]
+cc_test(
+    name = "echo_unittests",
+    size = "small",
+    srcs = [
+        "echo_component.cc",
+        "echo_component.h",
+        "echo_unittest.cc",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_google_googletest//:gtest_main",
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/sys_cpp",
+        "@fuchsia_sdk//pkg/syslog",
+    ],
+)
+
+filegroup(
+    name = "common_libs",
+    srcs = [
+        "@fuchsia_sdk//:arch/x64/sysroot/dist/lib/ld.so.1",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+fuchsia_test_component(
+    name = "echo_unittest_component",
+    test_name = "echo_unittests",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":common_libs",
+        ":echo_unittests",
+        "@fuchsia_clang//:dist",
+    ],
+)
+
+fuchsia_package(
+    name = "test_pkg",
+    package_name = "echo_unittests",
+    testonly = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":echo_unittest_component",
+    ],
+)
+#[END unittest]
