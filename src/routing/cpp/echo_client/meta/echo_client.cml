@@ -6,7 +6,7 @@
 {
     // [START_EXCLUDE]
     include: [
-        "//pkg/syslog/client.shard.cml",
+        "syslog/client.shard.cml",
     ],
 
     // [START program_args]

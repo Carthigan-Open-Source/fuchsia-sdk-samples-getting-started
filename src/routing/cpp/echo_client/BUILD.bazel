@@ -30,7 +30,7 @@ fuchsia_component_manifest(
     name = "manifest",
     src = "meta/echo_client.cml",
     component_name = "echo_client_component",
-    includes = ["@fuchsia_sdk//pkg/syslog:client.shard.cml"],
+    includes = ["@fuchsia_sdk//pkg/syslog:client"],
 )
 
 fuchsia_component(
