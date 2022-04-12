@@ -11,7 +11,7 @@ git_repository(
     # commit = "dfabb620d85320f30c5bea3ca8abd278d65cfae5",
     # TODO: use a release tag or a specific commit hash to ensure
     # hermeciticy and reproductability.
-    branch = "main",
+    branch = "sandbox/training_1",
 
     patch_cmds = ["rm -R tools", "mv bazel_rules_fuchsia/* ."],
 )
