@@ -1,7 +1,9 @@
 # Fuchsia samples using the Fuchsia SDK
 
 This repository contains instructions and source code to build, package and run
-Fuchsia samples using only the Fuchsia SDK.
+Fuchsia samples using only the Fuchsia SDK. To update the dependencies of this
+repository, follow the instructions in
+[update_dependencies.md](update_dependencies.md).
 
 ## Requirements
 
