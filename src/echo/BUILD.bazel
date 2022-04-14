@@ -45,7 +45,7 @@ fuchsia_package(
     package_name = "echo-example",
     visibility = ["//visibility:public"],
     deps = [
-        "//src/echo:component",
+        ":component",
     ],
 )
 #[END echo]
