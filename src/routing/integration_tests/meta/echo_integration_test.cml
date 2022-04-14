@@ -4,7 +4,6 @@
 
 // [START example_snippet]
 {
-    // [START_EXCLUDE]
     include: [
         "//pkg/syslog/client.shard.cml",
     ],
@@ -15,8 +14,6 @@
         binary: "bin/echo_integration_test",
         runner: "gtest_runner",
     },
-
-    // [END_EXCLUDE]
 
     // Child components orchestrated by the integration test.
     children: [

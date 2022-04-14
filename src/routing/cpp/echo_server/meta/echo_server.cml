@@ -4,7 +4,6 @@
 
 // [START example_snippet]
 {
-    // [START_EXCLUDE]
     include: [
         "//pkg/syslog/client.shard.cml",
     ],
