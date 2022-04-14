@@ -20,9 +20,6 @@
 
         // Program arguments
         args: [ "Hello Fuchsia!" ],
-
-        forward_stderr_to: "log",
-        forward_stdout_to: "log",
     },
 
     // [END program_args]
