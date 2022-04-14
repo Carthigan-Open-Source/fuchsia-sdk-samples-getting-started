@@ -28,7 +28,7 @@ int main(int argc, const char* argv[], char* envp[]) {
   }
 
   // Print a greeting to syslog
-  std::cout << "Hello, " << echo::greeting(arguments) << "!" << std::endl;
+  FX_LOGF(INFO, "echo", "Hello, %s!", echo::greeting(arguments).c_str());
   return 0;
 }
 // [END main]
