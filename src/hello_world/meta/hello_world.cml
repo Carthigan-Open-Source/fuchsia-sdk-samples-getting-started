@@ -1,5 +1,5 @@
 {
-    include: [ "//pkg/syslog/client.shard.cml" ],
+    include: [ "syslog/client.shard.cml" ],
 
     program: {
         runner: "elf",

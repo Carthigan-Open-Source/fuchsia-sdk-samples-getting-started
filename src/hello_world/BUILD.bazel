@@ -21,7 +21,7 @@ fuchsia_cc_binary(
 fuchsia_component_manifest(
     name = "manifest",
     src = "meta/hello_world.cml",
-    includes = ["@fuchsia_sdk//pkg/syslog:client.shard.cml"],
+    includes = ["@fuchsia_sdk//pkg/syslog:client"],
 )
 
 fuchsia_component(

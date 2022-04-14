@@ -33,7 +33,7 @@ fuchsia_component_manifest(
     src = "meta/echo_server.cml",
     component_name = "echo_server_component",
     includes = [
-        "@fuchsia_sdk//pkg/syslog:client.shard.cml",
+        "@fuchsia_sdk//pkg/syslog:client",
     ],
 )
 
