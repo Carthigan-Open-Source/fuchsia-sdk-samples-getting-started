@@ -34,6 +34,7 @@ fuchsia_component_manifest(
     component_name = "echo_server_component",
     includes = [
         "@fuchsia_sdk//pkg/syslog:client",
+        "@fuchsia_sdk//pkg/inspect:client",
     ],
 )
 

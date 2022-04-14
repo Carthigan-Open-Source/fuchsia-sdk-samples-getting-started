@@ -6,6 +6,7 @@
 {
     include: [
         "syslog/client.shard.cml",
+        "inspect/client.shard.cml",
     ],
 
     // Information about the program to run.
@@ -20,23 +21,11 @@
     // Capabilities provided by this component.
     capabilities: [
         { protocol: "fidl.examples.routing.echo.Echo" },
-        {
-            // These are needed for Inspect to work
-            directory: "diagnostics",
-            rights: [ "connect" ],
-            path: "/diagnostics",
-        },
     ],
     expose: [
         {
             protocol: "fidl.examples.routing.echo.Echo",
             from: "self",
-        },
-        {
-            // These are needed for Inspect to work
-            directory: "diagnostics",
-            from: "self",
-            to: "framework",
         },
     ],
 }
