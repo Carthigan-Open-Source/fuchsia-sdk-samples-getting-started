@@ -6,13 +6,13 @@
 {
     include: [
         "syslog/client.shard.cml",
+        "sys/testing/elf_test_runner.shard.cml",
     ],
 
     // Information about the program to run.
     program: {
         // The binary to run for this component.
         binary: "bin/echo_integration_test",
-        runner: "gtest_runner",
     },
 
     // Child components orchestrated by the integration test.
@@ -40,16 +40,6 @@
         },
 
     ],
-    // Below is needed for the tests to run
-    capabilities: [
-        { protocol: "fuchsia.test.Suite" },
-    ],
-    expose: [
-        {
-            protocol: "fuchsia.test.Suite",
-            from: "self",
-        },
-    ]
 }
 
 // [END example_snippet]

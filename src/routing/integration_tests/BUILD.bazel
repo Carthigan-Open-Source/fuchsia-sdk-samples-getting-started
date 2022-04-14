@@ -43,7 +43,10 @@ fuchsia_component_manifest(
     name = "test_manifest",
     src = "meta/echo_integration_test.cml",
     component_name = "echo_integration_test_component",
-    includes = ["@fuchsia_sdk//pkg/syslog:client"],
+    includes = [
+        "@fuchsia_sdk//pkg/syslog:client",
+        "@fuchsia_sdk//pkg/sys/testing:elf_test_runner",
+    ],
     visibility = ["//visibility:public"],
 )
 
