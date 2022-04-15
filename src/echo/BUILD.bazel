@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+#[START imports]
 load(
     "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
@@ -10,6 +11,7 @@ load(
     "fuchsia_package",
     "fuchsia_test_component",
 )
+#[END imports]
 
 #[START echo]
 fuchsia_cc_binary(

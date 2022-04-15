@@ -2,12 +2,14 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# [START imports]
 load(
     "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
     "fuchsia_component",
     "fuchsia_component_manifest",
 )
+# [END imports]
 
 fuchsia_cc_binary(
     name = "echo_server_cpp",
@@ -28,6 +30,7 @@ fuchsia_cc_binary(
     ],
 )
 
+# [START component]
 fuchsia_component_manifest(
     name = "manifest",
     src = "meta/echo_server.cml",
@@ -47,3 +50,4 @@ fuchsia_component(
     manifest = ":manifest",
     visibility = ["//visibility:public"],
 )
+# [END component]

@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# [START imports]
 load(
     "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_component",
@@ -9,7 +10,9 @@ load(
     "fuchsia_package",
     "fuchsia_test_component",
 )
+# [END imports]
 
+# [START component]
 fuchsia_component_manifest(
     name = "manifest",
     src = "meta/echo_realm.cml",
@@ -24,6 +27,7 @@ fuchsia_component(
     deps = [
     ],
 )
+# [END component]
 
 fuchsia_package(
     name = "pkg",
