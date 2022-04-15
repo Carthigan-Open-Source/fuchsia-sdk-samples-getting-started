@@ -10,6 +10,11 @@ set -e
 
 emu_name=_smoke_test
 
+is_mac() {
+  [[ "$(uname -s)" == "Darwin" ]] && return 0
+  return 1
+}
+
 main() {
   echo "Build starting!"
   set -x
@@ -24,7 +29,13 @@ main() {
   tools/ffx product-bundle list
   tools/ffx product-bundle get workstation.qemu-x64
   stop_emu
-  tools/ffx emu start --net tap workstation.qemu-x64 -H  --name $emu_name
+
+  if is_mac; then
+    tools/ffx emu start --net user workstation.qemu-x64 -H  --name $emu_name
+  else
+    tools/ffx emu start --net tap workstation.qemu-x64 -H  --name $emu_name
+  fi
+
   trap "stop_emu" EXIT
 
   # enable ffx package repository mode
