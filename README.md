@@ -41,22 +41,17 @@ Now the repository is ready to build the samples.
 
    ```
    tools/ffx product-bundle get workstation.qemu-x64
-   tools/ffx emu start --net tap workstation.qemu-x64
+   tools/ffx emu start --net tap workstation.qemu-x64 --headless
    ```
 
-   Note: product-bundle currently does not download the ephemeral packages,
-   including the test_manager package that is needed to run tests.
-   Also, if you see any errors related to gsutil, you may need to [authenticate](https://cloud.google.com/storage/docs/authentication) first.
-   Temporarily, you need to perform the extra instructions below:
+   The product bundle comes with on-demand packages in a separate repository.
+   Use the following command to register it with the emulator:
 
    ```
-   mkdir -p product_bundle_pkgs && gsutil cat gs://fuchsia/development/$(tools/ffx sdk version)/packages/workstation.qemu-x64-release.tar.gz | tar xzf - -C product_bundle_pkgs
-   tools/ffx repository add-from-pm -r fuchsia.com product_bundle_pkgs/amber-files
-   tools/ffx target repository register -r fuchsia.com
+   tools/ffx target repository register -r workstation.qemu-x64 --alias fuchsia.com
    ```
 
-
-3. Register the samples package repository
+3. Register the package repositories
 
    ```
    tools/ffx repository add-from-pm -r fuchsiasamples.com bazel-bin/src/fuchsiasamples.com.repo

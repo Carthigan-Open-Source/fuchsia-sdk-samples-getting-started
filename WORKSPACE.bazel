@@ -27,10 +27,10 @@ rules_fuchsia_deps()
 
 fuchsia_sdk_repository(
     name = "fuchsia_sdk",
-    cipd_tag = "version:7.20220415.2.1",
+    cipd_tag = "version:7.20220415.3.1",
     sha256 = {
-        "linux": "72983c7e6943cda0c8b1cc2d2f09dc5d2767d35893c1db27328f5497e161332e",
-        "mac": "680c3dd464309ca4e4996612017a79b07c7a4c0fb33c25fd3ce0462bd23a9853",
+        "linux": "f4c2a85a16989efbb4fc22860b11d44207de04f0fd13aa26af5f574e99a01a6a",
+        "mac": "d95bfa0eb804292b97528762592fc60b22dc3ae609704ae64c30e21d73a124c5",
     },
 )
 

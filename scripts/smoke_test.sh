@@ -21,7 +21,6 @@ main() {
   bazel build --config=fuchsia_x64 src:samples_repository
 
   # fetch an emulator image of workstation and start an emulator
-  tools/ffx product-bundle list
   tools/ffx product-bundle get workstation.qemu-x64
   stop_emu
   tools/ffx emu start --net tap workstation.qemu-x64 -H  --name $emu_name
