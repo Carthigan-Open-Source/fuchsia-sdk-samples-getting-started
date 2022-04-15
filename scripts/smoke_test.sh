@@ -29,7 +29,7 @@ main() {
 
   # enable ffx package repository mode
   tools/ffx config set repository.server.mode ffx
-  tools/ffx doctor --restart-daemon
+  tools/ffx daemon stop
   tools/ffx repository server start
 
   # register the package repository with on-demand prebuilt packages
