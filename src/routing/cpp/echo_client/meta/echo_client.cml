@@ -8,7 +8,6 @@
         "syslog/client.shard.cml",
     ],
 
-    // [START_EXCLUDE]
     // [START program_args]
     // Information about the program to run.
     program: {
@@ -21,9 +20,7 @@
         // Program arguments
         args: [ "Hello Fuchsia!" ],
     },
-
     // [END program_args]
-    // [END_EXCLUDE]
 
     // Capabilities used by this component.
     use: [
