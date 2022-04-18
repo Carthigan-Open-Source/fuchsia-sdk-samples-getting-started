@@ -8,10 +8,9 @@ git_repository(
     name = "rules_fuchsia",
     remote = "https://fuchsia.googlesource.com/sdk-integration",
 
-    # commit = "dfabb620d85320f30c5bea3ca8abd278d65cfae5",
-    # TODO: use a release tag or a specific commit hash to ensure
-    # hermeciticy and reproductability.
-    branch = "sandbox/training_1",
+    # branch = "sandbox/training_1",
+    commit = "3dbe6ec5f41ae68e14a7f78a7af8cc4779491632",
+    shallow_since = "1649982637 +0000",
 
     patch_cmds = ["rm -R tools", "mv bazel_rules_fuchsia/* ."],
 )
