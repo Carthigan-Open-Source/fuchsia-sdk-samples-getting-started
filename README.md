@@ -43,6 +43,7 @@ Now the repository is ready to build the samples.
    tools/ffx product-bundle get workstation.qemu-x64
    tools/ffx emu start --net tap workstation.qemu-x64 --headless
    ```
+   Note: Use --net user when running on MacOS
 
    The product bundle comes with on-demand packages in a separate repository.
    Use the following command to register it with the emulator:
