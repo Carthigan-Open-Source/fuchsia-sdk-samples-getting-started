@@ -1,10 +1,16 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 load(
     "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
+    "fuchsia_cc_test",
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
-    "fuchsia_test_component",
+    "fuchsia_test_package",
+    "if_fuchsia",
 )
 
 fuchsia_cc_binary(
@@ -39,76 +45,32 @@ fuchsia_package(
     ],
 )
 
-cc_test(
-    name = "host_test",
-    size = "small",
-    srcs = ["hello_test.cc"],
-)
-
-cc_test(
+fuchsia_cc_test(
     name = "hello_test",
     size = "small",
     srcs = ["hello_test.cc"],
-    deps = [
+    deps = if_fuchsia([
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/syslog",
-    ],
+    ]),
 )
 
-cc_test(
-    name = "host_gtest",
-    size = "small",
-    srcs = ["hello_gtest.cc"],
-    deps = ["@com_google_googletest//:gtest_main"],
-)
-
-cc_test(
+fuchsia_cc_test(
     name = "hello_gtest",
     size = "small",
     srcs = ["hello_gtest.cc"],
-    deps = [
-        "@com_google_googletest//:gtest_main",
+    deps = ["@com_google_googletest//:gtest_main"] + if_fuchsia([
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/syslog",
-    ],
+    ]),
 )
 
-filegroup(
-    name = "common_libs",
-    srcs = [
-        "@fuchsia_sdk//:arch/x64/sysroot/dist/lib/ld.so.1",
-    ],
-    visibility = ["//visibility:public"],
-)
-
-fuchsia_test_component(
-    name = "test_component",
-    is_gtest = False,
-    test_name = "hello_test",
-    deps = [
-        ":common_libs",
-        ":hello_test",
-        "@fuchsia_clang//:dist",
-    ],
-)
-
-fuchsia_test_component(
-    name = "gtest_component",
-    test_name = "hello_gtest",
-    deps = [
-        ":common_libs",
-        ":hello_gtest",
-        "@fuchsia_clang//:dist",
-    ],
-)
-
-fuchsia_package(
+fuchsia_test_package(
     name = "test_pkg",
     package_name = "hello_test",
-    testonly = True,
     visibility = ["//visibility:public"],
     deps = [
-        ":gtest_component",
-        ":test_component",
+        ":hello_gtest",
+        ":hello_test",
     ],
 )

@@ -1,7 +1,6 @@
 # Copyright 2022 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-package(default_visibility = ["//visibility:public"])
 
 load(
     "@rules_fuchsia//fuchsia:defs.bzl",
@@ -9,19 +8,19 @@ load(
     "fuchsia_fidl_library",
 )
 
+package(default_visibility = ["//visibility:public"])
+
 fuchsia_fidl_library(
     name = "fidl.examples.routing.echo",
     srcs = [
         "echo.fidl",
     ],
     library = "fidl.examples.routing.echo",
-    visibility = ["//visibility:public"],
 )
 
 fuchsia_fidl_hlcpp_library(
     name = "fidl.examples.routing.echo.fidl_cc",
     library = ":fidl.examples.routing.echo",
-    visibility = ["//visibility:public"],
     deps = [
         "@fuchsia_sdk//pkg/fidl_cpp",
     ],

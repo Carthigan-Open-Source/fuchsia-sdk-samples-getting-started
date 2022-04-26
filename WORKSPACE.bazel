@@ -3,17 +3,19 @@
 # found in the LICENSE file.
 
 load("@bazel_tools//tools/build_defs/repo:git.bzl", "git_repository")
-
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
 http_archive(
-   name = "bazel_skylib",
-   urls = [
-       "https://mirror.bazel.build/github.com/bazelbuild/bazel-skylib/releases/download/1.2.1/bazel-skylib-1.2.1.tar.gz",
-       "https://github.com/bazelbuild/bazel-skylib/releases/download/1.2.1/bazel-skylib-1.2.1.tar.gz",
-   ],
-   sha256 = "f7be3474d42aae265405a592bb7da8e171919d74c16f082a5457840f06054728",
+    name = "bazel_skylib",
+    sha256 = "f7be3474d42aae265405a592bb7da8e171919d74c16f082a5457840f06054728",
+    urls = [
+        "https://mirror.bazel.build/github.com/bazelbuild/bazel-skylib/releases/download/1.2.1/bazel-skylib-1.2.1.tar.gz",
+        "https://github.com/bazelbuild/bazel-skylib/releases/download/1.2.1/bazel-skylib-1.2.1.tar.gz",
+    ],
 )
+
 load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
+
 bazel_skylib_workspace()
 
 load("@bazel_skylib//lib:versions.bzl", "versions")
@@ -22,13 +24,13 @@ versions.check(minimum_bazel_version = "5.1.0")
 
 git_repository(
     name = "rules_fuchsia",
+    commit = "702a1c7b5930fc07d257e0543b8c3f661564d752",
+    patch_cmds = [
+        "rm -R tools",
+        "mv bazel_rules_fuchsia/* .",
+    ],
     remote = "https://fuchsia.googlesource.com/sdk-integration",
-
-    # branch = "sandbox/training_1",
-    commit = "3dbe6ec5f41ae68e14a7f78a7af8cc4779491632",
-    shallow_since = "1649982637 +0000",
-
-    patch_cmds = ["rm -R tools", "mv bazel_rules_fuchsia/* ."],
+    shallow_since = "1650929135 +0000",
 )
 
 load(
@@ -53,11 +55,11 @@ register_toolchains("@fuchsia_sdk//:fuchsia_toolchain_sdk")
 
 fuchsia_clang_repository(
     name = "fuchsia_clang",
-    cipd_tag = "git_revision:c9e46219f38da5c3fbfe41012173dc893516826e",
+    cipd_tag = "git_revision:ec2de7490813a7593dad59f210c7ec41f1a29002",
     sdk_root_label = "@fuchsia_sdk",
     sha256 = {
-        "linux": "573ebb62fc5cd9d2357be630cc079fa97b028cd99e2e87132dcd8be31c425984",
-        "mac": "fb9e478d18f35d0a9bb186138a85cf7ef5f9078fbf432fc3ad8f0660b233b3b4",
+        "linux": "1a4ee70190a4e39c2804baa26c9aa58231a1ea67e16a5c5adc1dde2d7bada728",
+        "mac": "a5c681756e4f3db058ff451758962f9544f5993af38975c944eb82309222ce4f",
     },
 )
 
@@ -66,4 +68,3 @@ local_repository(
     name = "com_google_googletest",
     path = "third_party/googletest",
 )
-

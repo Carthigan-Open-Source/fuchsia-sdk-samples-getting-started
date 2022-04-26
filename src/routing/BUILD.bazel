@@ -8,7 +8,7 @@ load(
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
-    "fuchsia_test_component",
+    "fuchsia_test_package",
 )
 # [END imports]
 
@@ -23,9 +23,6 @@ fuchsia_component(
     name = "echo_realm",
     component_name = "echo_realm",
     manifest = ":manifest",
-    visibility = ["//visibility:public"],
-    deps = [
-    ],
 )
 # [END component]
 
@@ -40,10 +37,9 @@ fuchsia_package(
     ],
 )
 
-fuchsia_package(
+fuchsia_test_package(
     name = "test_pkg",
     package_name = "echo_integration_test",
-    testonly = True,
     visibility = ["//visibility:public"],
     deps = [
         "//src/routing/cpp/echo_server:echo_server_component",
