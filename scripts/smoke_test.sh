@@ -8,11 +8,6 @@ set -e
 
 emu_name=_smoke_test
 
-is_mac() {
-  [[ "$(uname -s)" == "Darwin" ]] && return 0
-  return 1
-}
-
 failure() {
     echo >&2 "ERROR: $0 line $1"
 }
@@ -42,12 +37,6 @@ main() {
 
   echo "Build starting!"
 
-  if is_mac; then
-    net_mode="user"
-  else
-    net_mode="tap"
-  fi
-
   if [[ $skip_clean -eq 0 ]]; then
     # clear previously fetched dependencies to ensure a clean environment
     print_and_run bazel clean --expunge
@@ -60,8 +49,7 @@ main() {
   print_and_run tools/ffx product-bundle get workstation.qemu-x64
   stop_emu
 
-  print_and_run tools/ffx emu start --net $net_mode workstation.qemu-x64 \
-    --headless --name $emu_name
+  print_and_run tools/ffx emu start workstation.qemu-x64 --headless --name $emu_name
 
   if [[ $keep_emu -eq 0 ]]; then
     trap "stop_emu" EXIT
