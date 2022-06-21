@@ -24,13 +24,13 @@ versions.check(minimum_bazel_version = "5.1.0")
 
 git_repository(
     name = "rules_fuchsia",
-    commit = "702a1c7b5930fc07d257e0543b8c3f661564d752",
+    commit = "1d7bb44610591a3ce60f3b8ced721202139be0a1",
     patch_cmds = [
         "rm -R tools",
         "mv bazel_rules_fuchsia/* .",
     ],
     remote = "https://fuchsia.googlesource.com/sdk-integration",
-    shallow_since = "1650929135 +0000",
+    shallow_since = "1654291538 +0000",
 )
 
 load(
@@ -44,10 +44,10 @@ rules_fuchsia_deps()
 
 fuchsia_sdk_repository(
     name = "fuchsia_sdk",
-    cipd_tag = "version:8.20220425.3.1",
+    cipd_tag = "version:8.20220609.3.1",
     sha256 = {
-        "linux": "ba26b6d5b13264888c188edd6ee62fafcc8c65d197c19a76f7e53029869e59c7",
-        "mac": "d27ab4842b1d085b5e998dad1c0e88de6348e506ea29f50e475106fa7c33d848",
+        "linux": "a26233e6d0c25d9376c2995a677cd4039ffbcf13a23f83c9d494e6f771c400e3",
+        "mac": "347cf8934401c5afd93c02c663aeaba5fccb32e33540dba094d81dada9434f6b",
     },
 )
 
