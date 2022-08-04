@@ -1,23 +1,23 @@
 # Fuchsia samples using the Fuchsia SDK
 
 This repository contains instructions and source code to build, package and run
-Fuchsia samples using only the Fuchsia SDK. To update the dependencies of this
-repository, follow the instructions in
-[update_dependencies.md](update_dependencies.md).
+Fuchsia samples using only the Fuchsia SDK.
 
 ## Requirements
 
-1. Install a Bazel version no older than the one defined in the
-   [.bazelversion](.bazelversion) file, by following the instructions at https://bazel.build/install.
-   In some Linux distributions, `sudo apt-get install bazel` should be enough.
-
-2. Make sure this repository has the required submodules:
+1. Make sure this repository has the required submodules:
 
    ```
    git submodule update --recursive --init
    ```
 
-3. Ensure that there are Fuchsia SSH keys in your host machine. You will need
+1. Run the bootstrap script that downloads the appropriate Bazel binary:
+
+   ```
+   scripts/bootstrap.sh
+   ```
+
+1. Ensure that there are Fuchsia SSH keys in your host machine. You will need
    them for running the Fuchsia emulator.
 
    ```
@@ -30,69 +30,73 @@ repository, follow the instructions in
 
 Now the repository is ready to build the samples.
 
-1. Build the samples:
+1. Fetch the system images
 
    ```
-   bazel build --config=fuchsia_x64 src:samples_repository
+   tools/ffx product-bundle get workstation_eng.qemu-x64 --repository workstation-repo
    ```
 
-   This command will build all the samples and make them available as packages on a local Fuchsia repository.
+   > Note: if the product-bundle command above fails with an error message that
+   > states that there are multiple product bundles with the same name, you can either specify
+   > the fully qualified URL as printed in the error message that corresponds to
+   > your SDK version (use `tools/ffx sdk version` if needed), or you can wipe out
+   > old and unused product bundles in the pbms storage, which should be located
+   > in ~/.local/share/Fuchsia/ffx/pbms on Linux, or ~/Library/Fuchsia/ffx/pbms
+   > on MacOS.
 
-2. Fetch an emulator image and start an emulator
+1. Start the emulator
 
    ```
-   tools/ffx product-bundle get workstation.qemu-x64
-   tools/ffx emu start workstation.qemu-x64 --headless
+   tools/ffx emu start workstation_eng.qemu-x64 --headless
    ```
-   Note: Use --net user when running on MacOS
 
-   The product bundle comes with on-demand packages in a separate repository.
+1. The product bundle comes with on-demand packages in a separate repository.
    Use the following command to register it with the emulator:
 
    ```
-   tools/ffx target repository register -r workstation.qemu-x64 --alias fuchsia.com
+   tools/ffx target repository register -r workstation-repo --alias fuchsia.com
    ```
 
-3. Register the package repositories
-
-   ```
-   tools/ffx repository add-from-pm -r fuchsiasamples.com bazel-bin/src/fuchsiasamples.com.repo
-   tools/ffx target repository register -r fuchsiasamples.com
-   ```
-
-4. (optional) watch the device log in a separate window
+1. (optional) watch the device log in a separate window
 
    ```
    tools/ffx log
    ```
 
-5. Run a hello world component
+1. Run a hello world component
 
    ```
-   tools/ffx component run fuchsia-pkg://fuchsiasamples.com/hello_world#meta/hello_world.cm --recreate
+   tools/bazel run src/hello_world:pkg
    ```
 
    Watch in the log that the message "Hello, World!" is printed. Modify the
-   Hello world message in [src/hello_world/hello_world.cc](src/hello_world/hello_world.cc), repeat steps 1 and 3,
+   Hello world message in [src/hello_world/hello_world.cc](src/hello_world/hello_world.cc), repeat this step
    and see that the log shows the new message.
 
-6. Run the echo sample
+1. Run the echo sample
 
    ```
-   tools/ffx component run fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm --recreate
+   tools/bazel run src/echo:pkg
    ```
 
    Watch the message "Hello, Alice, Bob, Spot!" in the log.
    Modify the FAVORITE_ANIMAL environment variable in [src/echo/meta/echo.cml](src/echo/meta/echo.cml),
-   repeat steps 1 and 3 and see that the log shows the new message.
+   repeat this step and see that the log shows the new message.
 
-7. Run unit tests for the hello world sample
+1. Run unit tests for samples
 
-   ```
-   tools/ffx test run fuchsia-pkg://fuchsiasamples.com/hello_test#meta/hello_gtest.cm
-   ```
+  ```
+  tools/bazel test "src/hello_world:test_pkg"
+  tools/bazel test "src/echo:test_pkg"
+  ```
 
-8. Run the routing sample
+
+<!--
+   NOTE: Until fxr/103976 is fixed in the SDK rolled into this repo, the following will
+   not work with the bazel test workflow. Left it here as a comment so that it
+   is easier to re-add them once fxr/103976 is fixed and rolled.
+
+1. Run the routing sample
 
    ```
    tools/ffx component create /core/ffx-laboratory:echo_realm fuchsia-pkg://fuchsiasamples.com/components_routing_example#meta/echo_realm.cm
@@ -105,9 +109,10 @@ Now the repository is ready to build the samples.
    tools/ffx log --filter echo_client
    ```
 
-9. Run integration tests for the routing sample
+1. Run integration tests for the routing sample
 
    ```
    tools/ffx test run fuchsia-pkg://fuchsiasamples.com/echo_integration_test#meta/echo_integration_test.cm
    ```
+-->
 

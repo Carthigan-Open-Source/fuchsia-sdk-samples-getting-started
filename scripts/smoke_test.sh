@@ -1,12 +1,18 @@
 #!/bin/bash
+
 # Copyright 2022 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-# Run from the root of the repo with `scripts/smoke_test.sh`
+
+# Run this from the root of the repo with `scripts/smoke_test.sh`
 set -e
 
 emu_name=_smoke_test
+
+if [[ -z "$HOME" ]]; then
+  export HOME=$(pwd)
+fi
 
 failure() {
     echo >&2 "ERROR: $0 line $1"
@@ -16,6 +22,23 @@ print_and_run() {
   echo
   echo "*** $@"
   "$@"
+}
+
+wait_for_emu_rcs() {
+  local i=0
+  while [[ $i -lt 120 ]] &&
+      [[ "$(tools/ffx target list 2>&1 | grep $emu_name | awk '{print $6;}')" != "Y" ]]; do
+    echo -n .
+    sleep 0.5
+    i+=1
+  done
+  echo
+}
+
+bootstrap_ssh() {
+  mkdir -p "$HOME/.ssh"
+  [[ -f "$HOME/.ssh/fuchsia_ed25519" ]] || ssh-keygen -P "" -t ed25519 -f "$HOME/.ssh/fuchsia_ed25519"
+  [[ -f "$HOME/.ssh/fuchsia_authorized_keys" ]] || ssh-keygen -y -f "$HOME/.ssh/fuchsia_ed25519" > "$HOME/.ssh/fuchsia_authorized_keys"
 }
 
 main() {
@@ -35,47 +58,66 @@ main() {
     shift
   done
 
+  print_and_run scripts/bootstrap.sh
+
   echo "Build starting!"
 
   if [[ $skip_clean -eq 0 ]]; then
     # clear previously fetched dependencies to ensure a clean environment
-    print_and_run bazel clean --expunge
+    print_and_run tools/bazel clean --expunge
   fi
 
-  # fetch dependencies and build the samples source code
-  print_and_run bazel build --config=fuchsia_x64 src:samples_repository
+  bootstrap_ssh
 
+  print_and_run tools/ffx doctor --restart-daemon
+
+  current_target="$(tools/ffx target default get)"
+
+  product_name="workstation_eng.qemu-x64"
+  repo_name="workstation-eng.qemu-x64"
+  pb_name="gs://fuchsia/development/$(tools/ffx sdk version)/sdk/product_bundles.json#${product_name}"
   # fetch an emulator image of workstation and start an emulator
-  print_and_run tools/ffx product-bundle get workstation.qemu-x64
+  print_and_run tools/ffx product-bundle get "$pb_name" --repository "$repo_name"
   stop_emu
 
-  print_and_run tools/ffx emu start workstation.qemu-x64 --headless --name $emu_name
+  print_and_run tools/ffx emu start "$pb_name" --headless --name $emu_name
 
   if [[ $keep_emu -eq 0 ]]; then
     trap "stop_emu" EXIT
   fi
 
+  wait_for_emu_rcs
+
   # start the package server
   print_and_run tools/ffx repository server start
 
-  # register the package repository with on-demand prebuilt packages
-  print_and_run tools/ffx -t $emu_name target repository register -r workstation.qemu-x64 --alias fuchsia.com
+  print_and_run tools/ffx target default set $emu_name
 
-  # register the package repository with these samples packages
-  print_and_run tools/ffx repository add-from-pm -r fuchsiasamples.com bazel-bin/src/fuchsiasamples.com.repo
-  print_and_run tools/ffx -t $emu_name target repository register -r fuchsiasamples.com
+  # register the package repository with on-demand prebuilt packages
+  print_and_run tools/ffx target repository register -r $repo_name --alias fuchsia.com
 
   # run tests on the emulator
-  print_and_run tools/ffx -t $emu_name test run "fuchsia-pkg://fuchsiasamples.com/hello_test#meta/hello_gtest.cm"
-  print_and_run tools/ffx -t $emu_name test run "fuchsia-pkg://fuchsiasamples.com/echo_unittests#meta/echo_unittests.cm"
-  print_and_run tools/ffx -t $emu_name test run "fuchsia-pkg://fuchsiasamples.com/echo_integration_test#meta/echo_integration_test.cm"
+  print_and_run tools/bazel test "src/hello_world:test_pkg"
+  print_and_run tools/bazel test "src/echo:test_pkg"
+
+  # TODO(fxbug.dev/103976): uncomment after bug is fixed
+  # print_and_run tools/bazel test "src/routing:test_pkg"
 
   echo "Success!"
 }
 
 stop_emu() {
   # stop the emulator
-  tools/ffx emu stop $emu_name >/dev/null 2>&1 || return 0
+  if tools/ffx emu show $emu_name >/dev/null 2>&1; then
+    tools/ffx emu stop $emu_name || true
+  fi
+  if [[ -n "${current_target}" ]]; then
+    tools/ffx target default set "${current_target}" || true
+  else
+    tools/ffx target default unset || true
+  fi
+
+  return 0
 }
 
 time main "$@"

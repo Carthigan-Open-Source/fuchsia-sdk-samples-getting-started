@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load("@bazel_tools//tools/build_defs/repo:git.bzl", "git_repository")
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 http_archive(
@@ -22,15 +21,9 @@ load("@bazel_skylib//lib:versions.bzl", "versions")
 
 versions.check(minimum_bazel_version = "5.1.0")
 
-git_repository(
+local_repository(
     name = "rules_fuchsia",
-    commit = "1d7bb44610591a3ce60f3b8ced721202139be0a1",
-    patch_cmds = [
-        "rm -R tools",
-        "mv bazel_rules_fuchsia/* .",
-    ],
-    remote = "https://fuchsia.googlesource.com/sdk-integration",
-    shallow_since = "1654291538 +0000",
+    path = "third_party/sdk-integration/bazel_rules_fuchsia",
 )
 
 load(
@@ -44,23 +37,12 @@ rules_fuchsia_deps()
 
 fuchsia_sdk_repository(
     name = "fuchsia_sdk",
-    cipd_tag = "version:8.20220609.3.1",
-    sha256 = {
-        "linux": "a26233e6d0c25d9376c2995a677cd4039ffbcf13a23f83c9d494e6f771c400e3",
-        "mac": "347cf8934401c5afd93c02c663aeaba5fccb32e33540dba094d81dada9434f6b",
-    },
 )
 
 register_toolchains("@fuchsia_sdk//:fuchsia_toolchain_sdk")
 
 fuchsia_clang_repository(
     name = "fuchsia_clang",
-    cipd_tag = "git_revision:ec2de7490813a7593dad59f210c7ec41f1a29002",
-    sdk_root_label = "@fuchsia_sdk",
-    sha256 = {
-        "linux": "1a4ee70190a4e39c2804baa26c9aa58231a1ea67e16a5c5adc1dde2d7bada728",
-        "mac": "a5c681756e4f3db058ff451758962f9544f5993af38975c944eb82309222ce4f",
-    },
 )
 
 # gTest.
