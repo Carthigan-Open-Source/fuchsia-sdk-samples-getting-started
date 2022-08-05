@@ -66,7 +66,7 @@ Now the repository is ready to build the samples.
 1. Run a hello world component
 
    ```
-   tools/bazel run src/hello_world:pkg
+   tools/bazel run --config=fuchsia_x64 src/hello_world:pkg.component
    ```
 
    Watch in the log that the message "Hello, World!" is printed. Modify the
@@ -76,7 +76,7 @@ Now the repository is ready to build the samples.
 1. Run the echo sample
 
    ```
-   tools/bazel run src/echo:pkg
+   tools/bazel run --config=fuchsia_x64 src/echo:pkg.component
    ```
 
    Watch the message "Hello, Alice, Bob, Spot!" in the log.
@@ -85,10 +85,10 @@ Now the repository is ready to build the samples.
 
 1. Run unit tests for samples
 
-  ```
-  tools/bazel test "src/hello_world:test_pkg"
-  tools/bazel test "src/echo:test_pkg"
-  ```
+   ```
+   tools/bazel test --config=fuchsia_x64 src/hello_world:test_pkg
+   tools/bazel test --config=fuchsia_x64 src/echo:test_pkg
+   ```
 
 
 <!--
