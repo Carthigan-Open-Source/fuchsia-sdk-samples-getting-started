@@ -11,6 +11,7 @@ load(
 )
 # [END imports]
 
+# [START cc_binary]
 fuchsia_cc_binary(
     name = "echo_server_cpp",
     srcs = [
@@ -29,6 +30,7 @@ fuchsia_cc_binary(
         "@fuchsia_sdk//pkg/syslog",
     ],
 )
+# [END cc_binary]
 
 # [START component]
 fuchsia_component_manifest(

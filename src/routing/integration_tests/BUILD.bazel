@@ -8,9 +8,11 @@ load(
     "fuchsia_cc_test",
     "fuchsia_component_manifest",
     "fuchsia_test_component",
+    "fuchsia_test_package",
 )
 # [END imports]
 
+# [START cc_test]
 fuchsia_cc_test(
     name = "echo_integration_test",
     size = "small",
@@ -27,6 +29,7 @@ fuchsia_cc_test(
         "@fuchsia_sdk//pkg/syslog",
     ],
 )
+# [END cc_test]
 
 # [START component]
 fuchsia_component_manifest(
@@ -46,3 +49,15 @@ fuchsia_test_component(
     deps = [":echo_integration_test"],
 )
 # [END component]
+
+# [START test_package]
+fuchsia_test_package(
+    name = "test_pkg",
+    package_name = "echo_integration_test",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":echo_integration_test_component",
+        "//src/routing/cpp/echo_server:echo_server_component",
+    ],
+)
+# [END test_package]

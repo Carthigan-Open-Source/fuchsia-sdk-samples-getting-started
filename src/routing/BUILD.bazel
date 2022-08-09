@@ -8,7 +8,6 @@ load(
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
-    "fuchsia_test_package",
 )
 # [END imports]
 
@@ -26,6 +25,7 @@ fuchsia_component(
 )
 # [END component]
 
+# [START package]
 fuchsia_package(
     name = "pkg",
     package_name = "components_routing_example",
@@ -36,13 +36,4 @@ fuchsia_package(
         "//src/routing/cpp/echo_server:echo_server_component",
     ],
 )
-
-fuchsia_test_package(
-    name = "test_pkg",
-    package_name = "echo_integration_test",
-    visibility = ["//visibility:public"],
-    deps = [
-        "//src/routing/cpp/echo_server:echo_server_component",
-        "//src/routing/integration_tests:echo_integration_test_component",
-    ],
-)
+# [END package]
