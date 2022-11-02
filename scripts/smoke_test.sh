@@ -76,11 +76,14 @@ main() {
 
   current_target="$(tools/ffx target default get)"
 
-  product_name="workstation_eng.qemu-x64"
+  pb_name="workstation_eng.qemu-x64"
   repo_name="workstation-eng.qemu-x64"
-  pb_name="gs://fuchsia/development/$(tools/ffx sdk version)/sdk/product_bundles.json#${product_name}"
+
+  # remove the existing repository (ignore error in case it doesn't exist)
+  print_and_run tools/ffx repository remove "$repo_name" || true
+
   # fetch an emulator image of workstation and start an emulator
-  print_and_run tools/ffx product-bundle get "$pb_name" --repository "$repo_name"
+  print_and_run tools/ffx product-bundle get "$pb_name" --repository "$repo_name" --force
   stop_emu
 
   print_and_run tools/ffx emu start "$pb_name" --headless --name $emu_name
