@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // [START imports]
-#include <fidl/examples/routing/echo/cpp/fidl.h>
+#include <examples/routing/echo/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
 #include <lib/fidl/cpp/binding.h>
@@ -13,10 +13,12 @@
 
 // [START handler]
 // Handler for incoming service requests
-class EchoImplementation : public fidl::examples::routing::echo::Echo {
+class EchoImplementation : public examples::routing::echo::Echo {
  public:
-  void EchoString(fidl::StringPtr value, EchoStringCallback callback) override { callback(value); }
-  fidl::examples::routing::echo::Echo_EventSender* event_sender_;
+  void EchoString(fidl::StringPtr value, EchoStringCallback callback) override {
+    callback(value);
+  }
+  examples::routing::echo::Echo_EventSender* event_sender_;
 };
 // [END handler]
 
@@ -31,10 +33,10 @@ int main(int argc, const char** argv) {
 
   // Serve the Echo protocol
   EchoImplementation echo_instance;
-  fidl::Binding<fidl::examples::routing::echo::Echo> binding(&echo_instance);
+  fidl::Binding<examples::routing::echo::Echo> binding(&echo_instance);
   echo_instance.event_sender_ = &binding.events();
-  fidl::InterfaceRequestHandler<fidl::examples::routing::echo::Echo> handler =
-      [&](fidl::InterfaceRequest<fidl::examples::routing::echo::Echo> request) {
+  fidl::InterfaceRequestHandler<examples::routing::echo::Echo> handler =
+      [&](fidl::InterfaceRequest<examples::routing::echo::Echo> request) {
         binding.Bind(std::move(request));
       };
   context->outgoing()->AddPublicService(std::move(handler));

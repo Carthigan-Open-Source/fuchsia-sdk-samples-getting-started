@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // [START imports]
-#include <fidl/examples/routing/echo/cpp/fidl.h>
+#include <examples/routing/echo/cpp/fidl.h>
 #include <lib/fidl/cpp/string.h>
 #include <lib/sys/cpp/component_context.h>
 #include <lib/syslog/global.h>
@@ -19,7 +19,7 @@ int main(int argc, const char* argv[], char* envp[]) {
   // TODO(fxbug.dev/97170): Consider migrating to async FIDL API
   // [END_EXCLUDE]
   // Connect to FIDL protocol
-  fidl::examples::routing::echo::EchoSyncPtr echo_proxy;
+  examples::routing::echo::EchoSyncPtr echo_proxy;
   auto context = sys::ComponentContext::Create();
   context->svc()->Connect(echo_proxy.NewRequest());
 

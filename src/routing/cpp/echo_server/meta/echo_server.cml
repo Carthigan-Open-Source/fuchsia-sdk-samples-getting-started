@@ -20,11 +20,11 @@
 
     // Capabilities provided by this component.
     capabilities: [
-        { protocol: "fidl.examples.routing.echo.Echo" },
+        { protocol: "examples.routing.echo.Echo" },
     ],
     expose: [
         {
-            protocol: "fidl.examples.routing.echo.Echo",
+            protocol: "examples.routing.echo.Echo",
             from: "self",
         },
     ],

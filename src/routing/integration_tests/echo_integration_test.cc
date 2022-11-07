@@ -3,16 +3,15 @@
 // found in the LICENSE file.
 
 // [START example_snippet]
-#include <fidl/examples/routing/echo/cpp/fidl.h>
+#include <examples/routing/echo/cpp/fidl.h>
+#include <gtest/gtest.h>
 #include <lib/fidl/cpp/string.h>
 #include <lib/sys/cpp/component_context.h>
 
 #include <string>
 
-#include <gtest/gtest.h>
-
 TEST(EchoIntegrationTest, TestEcho) {
-  ::fidl::examples::routing::echo::EchoSyncPtr echo_proxy;
+  ::examples::routing::echo::EchoSyncPtr echo_proxy;
   auto context = sys::ComponentContext::Create();
   context->svc()->Connect(echo_proxy.NewRequest());
 

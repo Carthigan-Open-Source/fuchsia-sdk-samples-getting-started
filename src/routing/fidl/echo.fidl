@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // [START fidl_echo]
-library fidl.examples.routing.echo;
+library examples.routing.echo;
 
 const MAX_STRING_LENGTH uint64 = 32;
 

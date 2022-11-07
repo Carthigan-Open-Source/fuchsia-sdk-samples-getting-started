@@ -26,7 +26,7 @@
     // Capabilities used by this component.
     use: [
         {
-            protocol: [ "fidl.examples.routing.echo.Echo" ],
+            protocol: [ "examples.routing.echo.Echo" ],
             from: "#echo_server",
         },
     ],
