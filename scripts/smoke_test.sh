@@ -78,7 +78,7 @@ main() {
   current_target="$(tools/ffx target default get)"
 
   pb_name="workstation_eng.qemu-x64"
-  repo_name="workstation-eng.qemu-x64"
+  repo_name="workstation-packages"
 
   # remove the existing repository (ignore error in case it doesn't exist)
   print_and_run tools/ffx repository remove "$repo_name" || true

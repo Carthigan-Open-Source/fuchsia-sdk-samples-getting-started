@@ -33,7 +33,7 @@ Now the repository is ready to build the samples.
 1. Fetch the system images
 
    ```
-   tools/ffx product-bundle get workstation_eng.qemu-x64 --repository workstation-repo
+   tools/ffx product-bundle get workstation_eng.qemu-x64 --repository workstation-packages
    ```
 
    > Note: if the product-bundle command above fails with an error message that
@@ -54,7 +54,7 @@ Now the repository is ready to build the samples.
    Use the following command to register it with the emulator:
 
    ```
-   tools/ffx target repository register -r workstation-repo --alias fuchsia.com
+   tools/ffx target repository register -r workstation-packages --alias fuchsia.com --alias chromium.org
    ```
 
 1. (optional) watch the device log in a separate window
