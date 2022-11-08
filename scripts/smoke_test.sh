@@ -6,7 +6,7 @@
 
 
 # Run this from the root of the repo with `scripts/smoke_test.sh`
-set -e
+set -e -o pipefail
 
 emu_name=_smoke_test
 
@@ -73,6 +73,7 @@ main() {
   bootstrap_ssh
 
   print_and_run tools/ffx doctor --restart-daemon
+  print_and_run tools/ffx sdk version
 
   current_target="$(tools/ffx target default get)"
 
@@ -100,7 +101,8 @@ main() {
   print_and_run tools/ffx target default set $emu_name
 
   # register the package repository with on-demand prebuilt packages
-  print_and_run tools/ffx target repository register -r $repo_name --alias fuchsia.com
+  print_and_run tools/ffx target repository register -r $repo_name --alias fuchsia.com --alias chromium.org
+  print_and_run tools/ffx repository list
 
   # run tests on the emulator
   print_and_run tools/bazel test "src/hello_world:test_pkg"
@@ -108,6 +110,39 @@ main() {
 
   # TODO(fxbug.dev/103976): uncomment after bug is fixed
   # print_and_run tools/bazel test "src/routing:test_pkg"
+
+  # other commands used in https://fuchsia.dev/fuchsia-src/get-started/sdk
+  # CQ actually uses mawk and not awk or gawk, so does not support symbols in search string
+  check_output() {
+    if ! awk -v SEARCH="$@" '$0 ~ SEARCH{rc=1; print "Found match: "$0}{print $0}; END{exit !rc}'; then
+      echo "Failed to find expected string: $@" >&2
+      exit 1
+    fi
+  }
+  print_and_run tools/bazel run --config=fuchsia_x64 //src/hello_world:pkg.component
+  print_and_run tools/ffx component show hello_world | check_output "Moniker:  /core/ffx-laboratory:hello_world"
+  print_and_run tools/ffx daemon stop
+  print_and_run tools/ffx inspect list | check_output "bootstrap/archivist"
+  print_and_run tools/ffx inspect selectors bootstrap/archivist | check_output "bootstrap/archivist:root/archive_accessor_stats/all/inspect"
+  print_and_run tools/ffx inspect show bootstrap/archivist:root/events/recent_events | check_output "filename = fuchsia.inspect.Tree"
+  print_and_run tools/bazel test --config=fuchsia_x64 --test_output=all //src/hello_world:test_pkg.hello_gtest | check_output "PASSED"
+  test_zxdb() { echo quit | tools/ffx debug connect; }
+  print_and_run test_zxdb | check_output "Connected successfully"
+  # other commands used in https://fuchsia.dev/fuchsia-src/get-started/sdk/learn/components
+  print_and_run tools/bazel run --config=fuchsia_x64 //src/echo:pkg.publish -- --repo_name fuchsiasamples.com | check_output "Published 1 packages"
+  print_and_run tools/ffx component create /core/ffx-laboratory:echo fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm | check_output "Creating component instance"
+  print_and_run tools/ffx component start /core/ffx-laboratory:echo | check_output "Component started"
+  print_and_run tools/ffx component destroy /core/ffx-laboratory:echo | check_output "Destroying component instance"
+  print_and_run tools/ffx component run /core/ffx-laboratory:echo fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm | check_output "Success!"
+  print_and_run tools/bazel run --config=fuchsia_x64 //src/echo:pkg.publish -- --repo_name fuchsiasamples.com | check_output "Published 1 packages"
+  print_and_run tools/ffx component run /core/ffx-laboratory:echo fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm --recreate | check_output "Success!"
+  print_and_run tools/ffx component destroy /core/ffx-laboratory:echo | check_output "Destroying component instance"
+  # other commands used in https://fuchsia.dev/fuchsia-src/get-started/sdk/learn/fidl/fidl
+  print_and_run tools/bazel run --config=fuchsia_x64 //src/routing:pkg.publish -- --repo_name fuchsiasamples.com | check_output "Published 1 packages"
+  print_and_run tools/ffx component create /core/ffx-laboratory:echo-realm fuchsia-pkg://fuchsiasamples.com/components_routing_example#meta/echo_realm.cm | check_output "Moniker: /core/ffx-laboratory:echo-realm"
+  print_and_run tools/ffx component resolve /core/ffx-laboratory:echo-realm
+  test_fidlcat() { timeout 10s tools/ffx debug fidl --remote-name echo_server.cm --fidl-ir-path bazel-out/ || if [ "$?" != "124" ]; then /bin/false; fi; }
+  print_and_run test_fidlcat
 
   echo "Success!"
 }
