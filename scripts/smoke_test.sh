@@ -133,10 +133,14 @@ main() {
   print_and_run tools/bazel run --config=fuchsia_x64 //src/routing:pkg.publish -- --repo_name fuchsiasamples.com | check_output "Published 1 packages"
   print_and_run tools/ffx component create /core/ffx-laboratory:echo-realm fuchsia-pkg://fuchsiasamples.com/components_routing_example#meta/echo_realm.cm | check_output "Moniker: /core/ffx-laboratory:echo-realm"
   print_and_run tools/ffx component resolve /core/ffx-laboratory:echo-realm
-  test_fidlcat() { timeout 10s tools/ffx debug fidl --remote-name echo_server.cm --fidl-ir-path bazel-out/ || if [ "$?" != "124" ]; then /bin/false; fi; }
   print_and_run test_fidlcat
 
   echo "Success!"
+}
+test_fidlcat() {
+  local bazel_out
+  bazel_out="$(tools/bazel info output_path)"
+  timeout 10s tools/ffx debug fidl --remote-name echo_server.cm --fidl-ir-path "$bazel_out" || if [ "$?" != "124" ]; then /bin/false; fi
 }
 
 stop_emu() {
