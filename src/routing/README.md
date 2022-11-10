@@ -8,7 +8,7 @@ in [Component Framework](https://fuchsia.dev/fuchsia-src/concepts/components/v2/
 
 These components are built with
 ```bash
-$ bazel build --config=fuchsia_x64 src:samples_repository
+$ bazel build --config=fuchsia_x64 src:fuchsia_samples
 ```
 as part of the other samples in this repository. Reference the top level README for more details.
 

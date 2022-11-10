@@ -55,7 +55,7 @@ fuchsia_test_package(
     name = "test_pkg",
     package_name = "echo_integration_test",
     visibility = ["//visibility:public"],
-    deps = [
+    components = [
         ":echo_integration_test_component",
         "//src/routing/cpp/echo_server:echo_server_component",
     ],

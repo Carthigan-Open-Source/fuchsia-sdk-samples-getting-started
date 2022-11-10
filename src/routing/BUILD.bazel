@@ -30,7 +30,7 @@ fuchsia_package(
     name = "pkg",
     package_name = "components_routing_example",
     visibility = ["//visibility:public"],
-    deps = [
+    components = [
         ":echo_realm",
         "//src/routing/cpp/echo_client:echo_client_component",
         "//src/routing/cpp/echo_server:echo_server_component",

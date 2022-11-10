@@ -62,7 +62,7 @@ main() {
   fi
 
   # build all samples in this repository
-  print_and_run tools/bazel build src:samples_repository
+  print_and_run tools/bazel build src:fuchsia_samples
 
   print_and_run tools/ffx doctor --restart-daemon
   print_and_run tools/ffx sdk version

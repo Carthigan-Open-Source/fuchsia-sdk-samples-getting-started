@@ -50,7 +50,7 @@ fuchsia_package(
     name = "pkg",
     package_name = "echo-example",
     visibility = ["//visibility:public"],
-    deps = [
+    components = [
         ":component",
     ],
 )
@@ -77,7 +77,7 @@ fuchsia_test_package(
     name = "test_pkg",
     package_name = "echo_unittests",
     visibility = ["//visibility:public"],
-    deps = [
+    components = [
         ":echo_unittests",
     ],
 )
