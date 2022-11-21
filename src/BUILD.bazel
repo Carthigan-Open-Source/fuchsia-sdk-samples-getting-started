@@ -17,6 +17,7 @@ fuchsia_package_group(
         "//src/hello_world:pkg",
         "//src/hello_world:test_pkg",
         "//src/routing:pkg",
+        "//src/routing:inspect_pkg",
         "//src/routing/integration_tests:test_pkg",
     ],
 )

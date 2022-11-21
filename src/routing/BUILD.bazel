@@ -37,3 +37,15 @@ fuchsia_package(
     ],
 )
 # [END package]
+
+
+fuchsia_package(
+    name = "inspect_pkg",
+    package_name = "components_inspect_example",
+    visibility = ["//visibility:public"],
+    components = [
+        ":echo_realm",
+        "//src/routing/cpp/echo_client:echo_client_component",
+        "//src/routing/cpp/inspect_server:inspect_server_component",
+    ],
+)
