@@ -3,43 +3,64 @@
 // found in the LICENSE file.
 
 // [START imports]
-#include <examples/routing/echo/cpp/fidl.h>
+#include <fidl/examples.routing.echo/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
 #include <lib/fidl/cpp/binding.h>
-#include <lib/sys/cpp/component_context.h>
-#include <lib/sys/inspect/cpp/component.h>
+#include <lib/inspect/component/cpp/component.h>
+#include <lib/sys/component/cpp/outgoing_directory.h>
+#include <lib/syslog/global.h>
 // [END imports]
 
 // [START handler]
-// Handler for incoming service requests
-class EchoImplementation : public examples::routing::echo::Echo {
+// Handler for incoming FIDL protocol requests
+class EchoImplementation : public fidl::Server<examples_routing_echo::Echo> {
  public:
-  void EchoString(fidl::StringPtr value, EchoStringCallback callback) override {
-    callback(value);
+  // The handler for `examples.routing.echo/Echo.EchoString` requests.
+  //
+  // Replies back to the caller with the original request value.
+  void EchoString(EchoStringRequest& request, EchoStringCompleter::Sync& completer) override {
+    completer.Reply({{request.value()}});
   }
-  examples::routing::echo::Echo_EventSender* event_sender_;
+
+  // Called when the FIDL connection is torn down.
+  void OnUnbound(fidl::UnbindInfo info, fidl::ServerEnd<examples_routing_echo::Echo> server_end) {
+    if (info.is_user_initiated()) {
+      return;
+    }
+    if (info.is_peer_closed()) {
+      // The peer (the client) closed their endpoint.
+      FX_LOG(DEBUG, "echo_server", "Client disconnected.");
+    } else {
+      // Treat other unbind causes as errors.
+      FX_LOGF(ERROR, "echo_server", "Server error: %s", info.status_string());
+    }
+  }
 };
 // [END handler]
 
 // [START main_body]
 int main(int argc, const char** argv) {
   async::Loop loop(&kAsyncLoopConfigAttachToCurrentThread);
-  auto context = sys::ComponentContext::CreateAndServeOutgoingDirectory();
+  component::OutgoingDirectory outgoing = component::OutgoingDirectory::Create(loop.dispatcher());
 
   // Initialize inspect
-  sys::ComponentInspector inspector(context.get());
+  inspect::ComponentInspector inspector(outgoing, loop.dispatcher());
   inspector.Health().StartingUp();
 
   // Serve the Echo protocol
-  EchoImplementation echo_instance;
-  fidl::Binding<examples::routing::echo::Echo> binding(&echo_instance);
-  echo_instance.event_sender_ = &binding.events();
-  fidl::InterfaceRequestHandler<examples::routing::echo::Echo> handler =
-      [&](fidl::InterfaceRequest<examples::routing::echo::Echo> request) {
-        binding.Bind(std::move(request));
-      };
-  context->outgoing()->AddPublicService(std::move(handler));
+  std::unique_ptr<EchoImplementation> echo_instance = std::make_unique<EchoImplementation>();
+  zx::result result = outgoing.AddProtocol<examples_routing_echo::Echo>(echo_instance.get());
+  if (result.is_error()) {
+    FX_LOGF(ERROR, "echo_server", "Failed to add Echo protocol: %s", result.status_string());
+    return -1;
+  }
+
+  result = outgoing.ServeFromStartupInfo();
+  if (result.is_error()) {
+    FX_LOGF(ERROR, "echo_server", "Failed to serve outgoing directory: %s", result.status_string());
+    return -1;
+  }
 
   // Component is serving and ready to handle incoming requests
   inspector.Health().Ok();

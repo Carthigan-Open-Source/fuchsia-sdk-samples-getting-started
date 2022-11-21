@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 
 // [START imports]
-#include <examples/routing/echo/cpp/fidl.h>
+#include <fidl/examples.routing.echo/cpp/fidl.h>
 #include <lib/fidl/cpp/string.h>
-#include <lib/sys/cpp/component_context.h>
+#include <lib/sys/component/cpp/service_client.h>
 #include <lib/syslog/global.h>
 
 #include <cstdlib>
@@ -19,14 +19,19 @@ int main(int argc, const char* argv[], char* envp[]) {
   // TODO(fxbug.dev/97170): Consider migrating to async FIDL API
   // [END_EXCLUDE]
   // Connect to FIDL protocol
-  examples::routing::echo::EchoSyncPtr echo_proxy;
-  auto context = sys::ComponentContext::Create();
-  context->svc()->Connect(echo_proxy.NewRequest());
+  zx::result client_end = component::Connect<examples_routing_echo::Echo>();
+  if (!client_end.is_ok()) {
+    FX_LOGF(ERROR, "echo_client", "Error connecting to Echo protocol: %s", client_end.status_string());
+    return -1;
+  }
+  fidl::SyncClient client{std::move(*client_end)};
 
   // Send messages over FIDL interface for each argument
-  fidl::StringPtr response = nullptr;
   for (int i = 1; i < argc; i++) {
-    ZX_ASSERT(echo_proxy->EchoString(argv[i], &response) == ZX_OK);
+    fidl::Result result = client->EchoString({argv[i]});
+    ZX_ASSERT(result.is_ok());
+
+    auto response = result->response();
     if (!response.has_value()) {
       FX_LOG(INFO, "echo_client", "echo_string got empty result");
     } else {

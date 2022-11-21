@@ -3,21 +3,24 @@
 // found in the LICENSE file.
 
 // [START example_snippet]
-#include <examples/routing/echo/cpp/fidl.h>
+#include <fidl/examples.routing.echo/cpp/fidl.h>
 #include <gtest/gtest.h>
 #include <lib/fidl/cpp/string.h>
-#include <lib/sys/cpp/component_context.h>
+#include <lib/sys/component/cpp/service_client.h>
 
 #include <string>
 
 TEST(EchoIntegrationTest, TestEcho) {
-  ::examples::routing::echo::EchoSyncPtr echo_proxy;
-  auto context = sys::ComponentContext::Create();
-  context->svc()->Connect(echo_proxy.NewRequest());
+  zx::result client_end = component::Connect<examples_routing_echo::Echo>();
+  ASSERT_TRUE(client_end.is_ok());
+  fidl::SyncClient client{std::move(*client_end)};
 
-  ::fidl::StringPtr request("Hello, world!");
-  ::fidl::StringPtr response = nullptr;
-  ASSERT_TRUE(echo_proxy->EchoString(request, &response) == ZX_OK);
-  ASSERT_TRUE(request == response);
+  std::string request("Hello, world!");
+  fidl::Result result = client->EchoString({request});
+  ASSERT_TRUE(result.is_ok());
+
+  auto response = result->response();
+  ASSERT_TRUE(response.has_value());
+  ASSERT_EQ(request, response.value());
 }
 // [END example_snippet]
