@@ -76,7 +76,7 @@ main() {
   print_and_run tools/ffx repository remove "$repo_name" || true
 
   # fetch an emulator image of workstation and start an emulator
-  print_and_run tools/ffx product-bundle get "$pb_name" --repository "$repo_name" --force
+  print_and_run tools/ffx product-bundle get "$pb_name" --repository "$repo_name" --force-repo
   stop_emu
 
   print_and_run tools/ffx emu start "$pb_name" --headless --name $emu_name
@@ -123,11 +123,11 @@ main() {
   # other commands used in https://fuchsia.dev/fuchsia-src/get-started/sdk/learn/components
   print_and_run tools/bazel run --config=fuchsia_x64 //src/echo:pkg.publish -- --repo_name fuchsiasamples.com | check_output "Published 1 packages"
   print_and_run tools/ffx component create /core/ffx-laboratory:echo fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm | check_output "Creating component instance"
-  print_and_run tools/ffx component start /core/ffx-laboratory:echo | check_output "Component started"
+  print_and_run tools/ffx component start /core/ffx-laboratory:echo | check_output "Started component instance"
   print_and_run tools/ffx component destroy /core/ffx-laboratory:echo | check_output "Destroying component instance"
-  print_and_run tools/ffx component run /core/ffx-laboratory:echo fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm | check_output "Success!"
+  print_and_run tools/ffx component run /core/ffx-laboratory:echo fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm | check_output "Started component instance"
   print_and_run tools/bazel run --config=fuchsia_x64 //src/echo:pkg.publish -- --repo_name fuchsiasamples.com | check_output "Published 1 packages"
-  print_and_run tools/ffx component run /core/ffx-laboratory:echo fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm --recreate | check_output "Success!"
+  print_and_run tools/ffx component run /core/ffx-laboratory:echo fuchsia-pkg://fuchsiasamples.com/echo-example#meta/echo.cm --recreate | check_output "Started component instance"
   print_and_run tools/ffx component destroy /core/ffx-laboratory:echo | check_output "Destroying component instance"
   # other commands used in https://fuchsia.dev/fuchsia-src/get-started/sdk/learn/fidl/fidl
   print_and_run tools/bazel run --config=fuchsia_x64 //src/routing:pkg.publish -- --repo_name fuchsiasamples.com | check_output "Published 1 packages"

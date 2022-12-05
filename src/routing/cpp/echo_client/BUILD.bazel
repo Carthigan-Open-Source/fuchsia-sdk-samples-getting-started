@@ -24,7 +24,7 @@ fuchsia_cc_binary(
         "@fuchsia_sdk//pkg/async-loop-cpp",
         "@fuchsia_sdk//pkg/async-loop-default",
         "@fuchsia_sdk//pkg/fdio",
-        "@fuchsia_sdk//pkg/sys_component_cpp",
+        "@fuchsia_sdk//pkg/component_incoming_cpp",
         "@fuchsia_sdk//pkg/syslog",
     ],
 )
