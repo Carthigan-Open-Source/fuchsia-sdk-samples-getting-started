@@ -25,5 +25,17 @@
   "settings": {
     // Enable clickable build targets in BUILD.bazel files
     "bazel.enableCodeLens": true
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Fuchsia Hello World",
+        "type": "zxdb",
+        "request": "launch",
+        "launchCommand": "tools/bazel run //src/hello_world:pkg.component",
+        "process": "hello_world"
+      }
+    ]
   }
 }
