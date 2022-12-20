@@ -134,6 +134,9 @@ main() {
   print_and_run tools/ffx component create /core/ffx-laboratory:echo-realm fuchsia-pkg://fuchsiasamples.com/components_routing_example#meta/echo_realm.cm | check_output "Moniker: /core/ffx-laboratory:echo-realm"
   print_and_run tools/ffx component resolve /core/ffx-laboratory:echo-realm
   print_and_run test_fidlcat
+  # other commands used in https://fuchsia.dev/fuchsia-src/get-started/sdk/learn/fidl/integration-testing
+  print_and_run tools/bazel build //src/routing/integration_tests:test_pkg
+  print_and_run tools/bazel run //src/routing/integration_tests:test_pkg.publish -- --repo_name fuchsiasamples.com
   # CQ uses a non-HOME directory for .ssh so pass in the private key directly for all cases
   print_and_run tools/fssh -private-key "${HOME}/.ssh/fuchsia_ed25519" uname -a | check_output "Zircon"
 
