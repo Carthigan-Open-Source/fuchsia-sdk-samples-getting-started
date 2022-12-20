@@ -8,7 +8,7 @@
 #include <lib/async-loop/default.h>
 #include <lib/fidl/cpp/binding.h>
 #include <lib/inspect/component/cpp/component.h>
-#include <lib/sys/component/cpp/outgoing_directory.h>
+#include <lib/sys/cpp/outgoing_directory.h>
 #include <lib/syslog/global.h>
 // [END imports]
 
@@ -51,7 +51,7 @@ class EchoImplementation : public fidl::Server<examples_routing_echo::Echo> {
 
 int main(int argc, const char** argv) {
   async::Loop loop(&kAsyncLoopConfigAttachToCurrentThread);
-  component::OutgoingDirectory outgoing = component::OutgoingDirectory::Create(loop.dispatcher());
+  component::OutgoingDirectory outgoing = component::OutgoingDirectory(loop.dispatcher());
 
   // Initialize inspect
   inspect::ComponentInspector inspector(outgoing, loop.dispatcher());
