@@ -8,7 +8,6 @@ load(
     "fuchsia_cc_binary",
     "fuchsia_component",
     "fuchsia_component_manifest",
-    "fuchsia_package",
 )
 # [END imports]
 
@@ -27,7 +26,7 @@ fuchsia_cc_binary(
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/inspect",
         "@fuchsia_sdk//pkg/inspect_component_cpp",
-        "@fuchsia_sdk//pkg/sys_cpp",
+        "@fuchsia_sdk//pkg/sys_component_cpp",
         "@fuchsia_sdk//pkg/syslog",
     ],
 )

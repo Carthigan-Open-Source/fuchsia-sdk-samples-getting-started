@@ -8,7 +8,7 @@
 #include <lib/async-loop/default.h>
 #include <lib/fidl/cpp/binding.h>
 #include <lib/inspect/component/cpp/component.h>
-#include <lib/sys/cpp/outgoing_directory.h>
+#include <lib/sys/component/cpp/outgoing_directory.h>
 #include <lib/syslog/global.h>
 // [END imports]
 
@@ -61,7 +61,7 @@ int main(int argc, const char** argv) {
   // Serve the Echo protocol
   std::unique_ptr<EchoImplementation> echo_instance = std::make_unique<EchoImplementation>();
   // [END echo_instance]
-  zx::result result = outgoing.AddProtocol<examples_routing_echo::Echo>(std::move(echo_instance));
+  zx::result result = outgoing.AddProtocol<examples_routing_echo::Echo>(echo_instance.get());
   if (result.is_error()) {
     FX_LOGF(ERROR, "echo_server", "Failed to add Echo protocol: %s", result.status_string());
     return -1;
