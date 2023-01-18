@@ -5,7 +5,6 @@
 // [START example_snippet]
 #include <fidl/examples.routing.echo/cpp/fidl.h>
 #include <gtest/gtest.h>
-#include <lib/fidl/cpp/string.h>
 #include <lib/component/incoming/cpp/service_client.h>
 
 #include <string>

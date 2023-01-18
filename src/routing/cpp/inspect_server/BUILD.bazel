@@ -26,7 +26,7 @@ fuchsia_cc_binary(
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/inspect",
         "@fuchsia_sdk//pkg/inspect_component_cpp",
-        "@fuchsia_sdk//pkg/sys_component_cpp",
+        "@fuchsia_sdk//pkg/component_outgoing_cpp",
         "@fuchsia_sdk//pkg/syslog",
     ],
 )
@@ -37,17 +37,17 @@ fuchsia_component_manifest(
     src = "meta/echo_server.cml",
     component_name = "inspect_server_component",
     includes = [
-        "@fuchsia_sdk//pkg/syslog:client",
         "@fuchsia_sdk//pkg/inspect:client",
+        "@fuchsia_sdk//pkg/syslog:client",
     ],
 )
 
 fuchsia_component(
     name = "inspect_server_component",
     component_name = "inspect_server_component",
-    deps = [
-        ':inspect_server_cpp',
-    ],
     manifest = ":manifest",
     visibility = ["//visibility:public"],
+    deps = [
+        ":inspect_server_cpp",
+    ],
 )
