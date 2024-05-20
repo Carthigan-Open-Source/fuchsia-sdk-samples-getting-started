@@ -76,14 +76,14 @@ Do the following:
 
    ```none {:.devsite-disable-click-to-copy}
    $ tools/ffx sdk version
-   11.20230109.3.1
+   20.20240513.1.1
    ```
 
    At this point, you only need to confirm that you can run `ffx` commands
    without error.
 
-   Note: The output above shows the version `11.20230109.3.1`, which
-   indicates that this SDK was built and published on January 9, 2023.
+   Note: The output above shows the version `20.20240513.1.1`, which
+   indicates that this SDK was built and published on May 13, 2024.
 
 <!-- Reference links -->
 
