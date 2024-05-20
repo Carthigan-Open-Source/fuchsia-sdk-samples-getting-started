@@ -4,7 +4,7 @@
 
 // [START imports]
 #include <fidl/examples.routing.echo/cpp/fidl.h>
-#include <lib/component/incoming/cpp/service_client.h>
+#include <lib/component/incoming/cpp/protocol.h>
 #include <lib/syslog/global.h>
 
 #include <cstdlib>

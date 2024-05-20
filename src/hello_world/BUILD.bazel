@@ -3,14 +3,14 @@
 # found in the LICENSE file.
 
 load(
-    "@rules_fuchsia//fuchsia:defs.bzl",
+    "@fuchsia_sdk//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
     "fuchsia_cc_test",
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
     "fuchsia_test_package",
-    "if_fuchsia",
+    "fuchsia_select",
 )
 
 fuchsia_cc_binary(
@@ -49,28 +49,31 @@ fuchsia_cc_test(
     name = "hello_test",
     size = "small",
     srcs = ["hello_test.cc"],
-    deps = if_fuchsia([
+    deps = [] + fuchsia_select({
+        "@platforms//os:fuchsia": [
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/syslog",
-    ]),
+        ],
+    })
 )
 
 fuchsia_cc_test(
     name = "hello_gtest",
     size = "small",
     srcs = ["hello_gtest.cc"],
-    deps = ["@com_google_googletest//:gtest_main"] + if_fuchsia([
+    deps = ["@com_google_googletest//:gtest_main"] + fuchsia_select({
+        "@platforms//os:fuchsia": [
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/syslog",
-    ]),
+    ]})
 )
 
 fuchsia_test_package(
     name = "test_pkg",
     package_name = "hello_test",
     visibility = ["//visibility:public"],
-    components = [
-        ":hello_gtest",
-        ":hello_test",
+    test_components = [
+        ":hello_gtest_autogen_component",
+        ":hello_test_autogen_component",
     ],
 )

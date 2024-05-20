@@ -53,7 +53,7 @@ int main(int argc, const char** argv) {
   component::OutgoingDirectory outgoing = component::OutgoingDirectory(loop.dispatcher());
 
   // Initialize inspect
-  inspect::ComponentInspector inspector(outgoing, loop.dispatcher());
+  inspect::ComponentInspector inspector(loop.dispatcher(), {});
   inspector.Health().StartingUp();
 
   // [START echo_instance]

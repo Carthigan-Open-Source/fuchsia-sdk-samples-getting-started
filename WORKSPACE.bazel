@@ -1,6 +1,8 @@
-# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Copyright 2023 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+
+# buildifier: disable=load-on-top
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
@@ -17,46 +19,141 @@ load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
 
 bazel_skylib_workspace()
 
-load("@bazel_skylib//lib:versions.bzl", "versions")
+# Set up a hermetic python toolchain.
+http_archive(
+    name = "rules_python",
+    sha256 = "c68bdc4fbec25de5b5493b8819cfc877c4ea299c0dcb15c244c5a00208cde311",
+    strip_prefix = "rules_python-0.31.0",
+    url = "https://github.com/bazelbuild/rules_python/releases/download/0.31.0/rules_python-0.31.0.tar.gz",
+)
 
-versions.check(minimum_bazel_version = "5.1.0")
+load("@rules_python//python:repositories.bzl", "py_repositories", "python_register_toolchains")
+
+py_repositories()
+
+python_register_toolchains(
+    name = "python_3_11",
+    python_version = "3.11",
+)
 
 local_repository(
     name = "fuchsia_infra",
     path = "third_party/fuchsia-infra-bazel-rules",
 )
 
-local_repository(
-    name = "rules_fuchsia",
-    path = "third_party/sdk-integration/bazel_rules_fuchsia",
+load("@fuchsia_infra//:workspace.bzl", "fuchsia_infra_workspace")
+load("@fuchsia_infra//cipd:defs.bzl", "cipd_repository", "cipd_tool_repository")
+load("@fuchsia_infra//shac:shac.bzl", "shac_deps")
+
+fuchsia_infra_workspace()
+
+shac_deps()
+
+cipd_tool_repository(
+    name = "cipd_tool",
+)
+
+cipd_repository(
+    name = "fuchsia_sdk",
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:bazel_sdk.ensure",
 )
 
 load(
-    "@rules_fuchsia//fuchsia:deps.bzl",
-    "fuchsia_clang_repository",
-    "fuchsia_sdk_repository",
+    "@fuchsia_sdk//fuchsia:deps.bzl",
     "rules_fuchsia_deps",
 )
 
 rules_fuchsia_deps()
 
-fuchsia_sdk_repository(
-    name = "fuchsia_sdk",
-    use_experimental = True,
+register_toolchains("@fuchsia_sdk//:fuchsia_toolchain_sdk")
+
+load(
+    "@fuchsia_sdk//fuchsia:products.bzl",
+    "fuchsia_products_repository",
 )
 
-register_toolchains("@fuchsia_sdk//:fuchsia_toolchain_sdk")
+fuchsia_products_repository(
+    name = "fuchsia_products",
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:product_bundles.ensure",
+)
+
+load(
+    "@fuchsia_sdk//fuchsia:clang.bzl",
+    "fuchsia_clang_repository",
+)
 
 fuchsia_clang_repository(
     name = "fuchsia_clang",
+    cipd_bin = "@cipd_tool//:cipd",
+    cipd_ensure_file = "//manifests:clang.ensure",
 )
 
 load("@fuchsia_clang//:defs.bzl", "register_clang_toolchains")
 
 register_clang_toolchains()
 
+load("@fuchsia_infra//infra:host_toolchains.bzl", "configure_fuchsia_clang_host_toolchain")
+
+# Configure a host toolchain for local execution. This is not used to compile
+# fuchsia targets but is made available so we don't try to access the host gcc
+# which is not available in infrastructure builds. This call must happen after
+# you create a fuchsia_clang repository.
+configure_fuchsia_clang_host_toolchain(name = "host_clang_toolchain")
+
 # gTest.
 local_repository(
     name = "com_google_googletest",
     path = "third_party/googletest",
+)
+
+# Assembly bundles. This include Assembly Input Bundles and Board Input Bundles.
+# These bundles will be used to assemble a test product.
+
+MINIMAL_BUNDLES_BUILD_CONTENT = """
+package(default_visibility = ["//visibility:public"])
+
+exports_files(
+    glob(
+        ['**/*'],
+        exclude_directories = 0
+    )
+)
+
+filegroup(
+    name = "legacy_aib_files",
+    srcs = glob(
+        ['built/artifacts/obj/build/images/fuchsia/fuchsia/legacy/**/*'],
+    )
+)
+
+filegroup(
+    name = "platform_aibs_files",
+    srcs = glob(
+        ['built/artifacts/obj/bundles/assembly/**/*'],
+    )
+)
+
+filegroup(
+    name = "bibs_files",
+    srcs = glob(
+        ['built/artifacts/obj/boards/vim3/**/*'],
+    )
+)
+"""
+
+cipd_repository(
+    name = "minimal_bundles",
+    build_file_content = MINIMAL_BUNDLES_BUILD_CONTENT,
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:minimal_bundles.ensure",
+)
+
+# Firmware we needed to assemble the test product.
+cipd_repository(
+    name = "firmware",
+    build_file_content = "exports_files(glob(['**/*'], exclude_directories = 0))",
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:firmware.ensure",
 )

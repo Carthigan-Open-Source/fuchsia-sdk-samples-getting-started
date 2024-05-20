@@ -4,14 +4,14 @@
 
 #[START imports]
 load(
-    "@rules_fuchsia//fuchsia:defs.bzl",
+    "@fuchsia_sdk//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
     "fuchsia_cc_test",
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
     "fuchsia_test_package",
-    "if_fuchsia",
+    "fuchsia_select",
 )
 #[END imports]
 
@@ -23,10 +23,11 @@ fuchsia_cc_binary(
         "echo_component.h",
         "main.cc",
     ],
-    deps = [
+    deps = [] + fuchsia_select({
+        "@platforms//os:fuchsia": [
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/syslog",
-    ],
+    ]})
 )
 
 fuchsia_component_manifest(
@@ -66,19 +67,19 @@ fuchsia_cc_test(
         "echo_unittest.cc",
     ],
     visibility = ["//visibility:public"],
-    deps = ["@com_google_googletest//:gtest_main"] + if_fuchsia([
+    deps = ["@com_google_googletest//:gtest_main"] + fuchsia_select({
+        "@platforms//os:fuchsia": [
         "@fuchsia_sdk//pkg/fdio",
-        "@fuchsia_sdk//pkg/sys_cpp",
         "@fuchsia_sdk//pkg/syslog",
-    ]),
+    ]}),
 )
 
 fuchsia_test_package(
     name = "test_pkg",
     package_name = "echo_unittests",
     visibility = ["//visibility:public"],
-    components = [
-        ":echo_unittests",
+    test_components = [
+        ":echo_unittests_autogen_component",
     ],
 )
 #[END unittest]
