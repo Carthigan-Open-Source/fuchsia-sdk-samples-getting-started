@@ -122,25 +122,12 @@ exports_files(
 )
 
 filegroup(
-    name = "legacy_aib_files",
-    srcs = glob(
-        ['built/artifacts/obj/build/images/fuchsia/fuchsia/legacy/**/*'],
-    )
-)
-
-filegroup(
     name = "platform_aibs_files",
     srcs = glob(
         ['built/artifacts/obj/bundles/assembly/**/*'],
     )
 )
 
-filegroup(
-    name = "bibs_files",
-    srcs = glob(
-        ['built/artifacts/obj/boards/vim3/**/*'],
-    )
-)
 """
 
 cipd_repository(
@@ -156,4 +143,28 @@ cipd_repository(
     build_file_content = "exports_files(glob(['**/*'], exclude_directories = 0))",
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:firmware.ensure",
+)
+VIM3_BUILD_CONTENT = """
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(
+    glob(
+        ['**/*'],
+        exclude_directories = 0
+    )
+)
+
+filegroup(
+    name = "board",
+    srcs = glob(
+        ['**/*'],
+    )
+)
+"""
+cipd_repository(
+    name = "vim3",
+    build_file_content = VIM3_BUILD_CONTENT,
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:vim3.ensure"
 )
