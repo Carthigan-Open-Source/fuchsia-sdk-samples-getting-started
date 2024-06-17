@@ -13,19 +13,26 @@ load(
 package(default_visibility = ["//visibility:public"])
 
 # TODO(b/343731441): Platform AIB Bundle path must be fixed from being nested
-_PLATFORM_AIBS_PATH = "@minimal_bundles//:built/artifacts/obj/bundles/assembly"
+_PLATFORM_AIBS_PATH_ARM64 = "@minimal_bundles_arm64//:built/artifacts/obj/bundles/assembly"
+_PLATFORM_AIBS_PATH_X64 = "@minimal_bundles_x64//:built/artifacts/obj/bundles/assembly"
 
 # Define platform AIBs
 fuchsia_platform_artifacts(
-    name = "platform_artifacts",
-    directory = _PLATFORM_AIBS_PATH,
-    files = "@minimal_bundles//:platform_aibs_files",
+    name = "vim3_platform_artifacts",
+    directory = _PLATFORM_AIBS_PATH_ARM64,
+    files = "@minimal_bundles_arm64//:platform_aibs_files",
+)
+
+fuchsia_platform_artifacts(
+    name = "x64_platform_artifacts",
+    directory = _PLATFORM_AIBS_PATH_X64,
+    files = "@minimal_bundles_x64//:platform_aibs_files",
 )
 
 fuchsia_product(
     name = "main.vim3",
     board_config = "//products/reference/board_configuration:vim3",
-    platform_artifacts = ":platform_artifacts",
+    platform_artifacts = ":vim3_platform_artifacts",
     product_config = "//products/reference/product_configuration",
 )
 
@@ -39,9 +46,30 @@ fuchsia_product_bundle(
     name = "reference.vim3",
     board_name = "vim3",
     main = "//products/reference:main.vim3",
-    partitions_config = "//products/reference/partition_configuration:vim3",
+    partitions_config = "//products/reference/partition_configuration:vim3_partitions",
     product_bundle_name = "reference",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
     update_version_file = "//products/reference:version_file.txt",
+)
+
+fuchsia_product(
+    name = "main.x64",
+    board_config = "//products/reference/board_configuration:x64",
+    platform_artifacts = ":x64_platform_artifacts",
+    product_config = "//products/reference/product_configuration",
+)
+
+fuchsia_product_bundle(
+    name = "reference.x64",
+    board_name = "x64",
+    main = "//products/reference:main.x64",
+    product_bundle_name = "reference",
+    partitions_config = "//products/reference/partition_configuration:x64_partitions",
+    repository_keys = "//products/reference/keys",
+    update_epoch = "1",
+    update_version_file = "//products/reference/product_configuration",
+    virtual_devices = [
+        "//products/reference/virtual_device_configuration:reference_virtual_device",
+    ]
 )

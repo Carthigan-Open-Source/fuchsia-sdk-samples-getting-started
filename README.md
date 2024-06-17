@@ -76,14 +76,14 @@ Do the following:
 
    ```none {:.devsite-disable-click-to-copy}
    $ tools/ffx sdk version
-   20.20240530.1.1
+   21.20240617.2.1
    ```
 
    At this point, you only need to confirm that you can run `ffx` commands
    without error.
 
-   Note: The output above shows the version `20.20240530.1.1`, which
-   indicates that this SDK was built and published on May 30, 2024.
+   Note: The output above shows the version `21.20240617.2.1`, which
+   indicates that this SDK was built and published on June 17, 2024.
 
 ## Building and flashing the reference product to vim3
 
@@ -164,6 +164,18 @@ Use the command below to find more commands you can use with your flashed target
 ```posix-terminal
 tools/ffx target help
 ```
+
+## Booting up a Fuchsia emulator
+
+Something else you can do is boot the product in an emulator
+
+1. Build and start the emulator
+
+   ```posix-terminal
+   tools/bazel run products/reference:emulator.x64.emu
+   ```
+
+1.
 
 <!-- Reference links -->
 

@@ -9,12 +9,12 @@ load(
 
 package(default_visibility = ["//visibility:public"])
 
-exports_files(
-    glob(
-        ["*"],
-    ),
-)
 fuchsia_prebuilt_board_configuration(
     name = "vim3",
-    directory = "@vim3//:board",
+    directory = "@vim3//:files",
+)
+
+fuchsia_prebuilt_board_configuration(
+    name = "x64",
+    directory = "@x64//:files"
 )

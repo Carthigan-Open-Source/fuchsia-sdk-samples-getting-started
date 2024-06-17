@@ -131,20 +131,20 @@ filegroup(
 """
 
 cipd_repository(
-    name = "minimal_bundles",
+    name = "minimal_bundles_arm64",
     build_file_content = MINIMAL_BUNDLES_BUILD_CONTENT,
     cipd_bin = "@cipd_tool//:cipd",
-    ensure_file = "//manifests:minimal_bundles.ensure",
+    ensure_file = "//manifests:minimal_bundles_arm64.ensure",
 )
 
-# Firmware we needed to assemble the test product.
 cipd_repository(
-    name = "firmware",
-    build_file_content = "exports_files(glob(['**/*'], exclude_directories = 0))",
+    name = "minimal_bundles_x64",
+    build_file_content = MINIMAL_BUNDLES_BUILD_CONTENT,
     cipd_bin = "@cipd_tool//:cipd",
-    ensure_file = "//manifests:firmware.ensure",
+    ensure_file = "//manifests:minimal_bundles_x64.ensure",
 )
-VIM3_BUILD_CONTENT = """
+
+BUILD_CONTENT = """
 
 package(default_visibility = ["//visibility:public"])
 
@@ -156,7 +156,7 @@ exports_files(
 )
 
 filegroup(
-    name = "board",
+    name = "files",
     srcs = glob(
         ['**/*'],
     )
@@ -164,7 +164,32 @@ filegroup(
 """
 cipd_repository(
     name = "vim3",
-    build_file_content = VIM3_BUILD_CONTENT,
+    build_file_content = BUILD_CONTENT,
     cipd_bin = "@cipd_tool//:cipd",
-    ensure_file = "//manifests:vim3.ensure"
+    ensure_file = "//manifests:vim3.ensure",
+)
+
+cipd_repository(
+    name = "x64",
+    build_file_content = BUILD_CONTENT,
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:x64.ensure",
+)
+
+cipd_repository(
+    name = "x64_partitions",
+    build_file_content = BUILD_CONTENT,
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:x64_partitions.ensure",
+    # content_root is added so that cipd does not think the directory
+    # partitions_config.json is in is the partitions config
+    content_root = "partitions",
+)
+
+cipd_repository(
+    name = "vim3_partitions",
+    build_file_content = BUILD_CONTENT,
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:vim3_partitions.ensure",
+    content_root = "partitions",
 )
