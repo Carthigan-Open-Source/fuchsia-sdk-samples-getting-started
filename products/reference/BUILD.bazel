@@ -68,8 +68,8 @@ fuchsia_product_bundle(
     partitions_config = "//products/reference/partition_configuration:x64_partitions",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
-    update_version_file = "//products/reference/product_configuration",
+    update_version_file = "//products/reference:version_file.txt",
     virtual_devices = [
         "//products/reference/virtual_device_configuration:reference_virtual_device",
-    ]
+    ],
 )

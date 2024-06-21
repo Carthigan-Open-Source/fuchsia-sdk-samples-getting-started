@@ -1,0 +1,47 @@
+# Copyright 2024 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load(
+    "@fuchsia_sdk//fuchsia:defs.bzl",
+    "fuchsia_cc_binary",
+    "fuchsia_component",
+    "fuchsia_component_manifest",
+    "fuchsia_package",
+)
+
+fuchsia_cc_binary(
+    name = "reference_session_binary",
+    srcs = [
+        "hello_fuchsia.cc",
+        "hello_fuchsia.h",
+        "main.cc",
+    ],
+    deps = [
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/syslog",
+    ],
+)
+
+fuchsia_component_manifest(
+    name = "manifest",
+    src = "meta/reference_session.cml",
+    includes = [
+        "@fuchsia_sdk//pkg/syslog:client",
+    ],
+)
+
+fuchsia_component(
+    name = "reference_session",
+    manifest = ":manifest",
+    deps = [":reference_session_binary"],
+)
+
+fuchsia_package(
+    name = "reference_session_pkg",
+    package_name = "reference_session",
+    visibility = ["//visibility:public"],
+    components = [
+        ":reference_session",
+    ],
+)

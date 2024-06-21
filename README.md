@@ -175,7 +175,29 @@ Something else you can do is boot the product in an emulator
    tools/bazel run products/reference:emulator.x64.emu
    ```
 
-1.
+## Running a session on the emulator
+
+A session is a component. Each Fuchsia product builds its user experience
+within a session
+
+1. Once your emulator is running, run this command to check your session
+
+   ```posix-terminal
+   tools/ffx log --filter reference_session
+   ```
+
+   This should print an output similar to the following:
+
+   ```posix-terminal
+   [01546.453857][session:session] INFO: Welcome to Fuchsia!
+   [01546.453896][session:session] INFO: Develop on Fuchsia!
+   ```
+
+Now, feel free to add your own message to this binary that the session's component runs
+
+   ```posix-terminal
+   src/reference_session:main.cc
+   ```
 
 <!-- Reference links -->
 

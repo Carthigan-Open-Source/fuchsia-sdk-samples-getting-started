@@ -17,12 +17,26 @@ fuchsia_product_configuration(
         "platform": {
             "build_type": BUILD_TYPES.ENG,
             "ui": {
+                "enabled": True,
                 "supported_input_devices": [
                     INPUT_DEVICE_TYPE.BUTTON,
                     INPUT_DEVICE_TYPE.TOUCHSCREEN,
                 ],
             },
+            "session": {
+                "enabled": True,
+            }
         },
-        "product": {},
-    }
+        "product": {
+            "info": {
+                "name": "reference",
+                "model": "reference",
+                "manufacturer": "Fuchsia",
+            },
+            "session_url": "fuchsia-pkg://fuchsia.com/reference_session#meta/reference_session.cm",
+        },
+    },
+    base_packages = [
+        "//src/reference_session:reference_session_pkg",
+    ]
 )
