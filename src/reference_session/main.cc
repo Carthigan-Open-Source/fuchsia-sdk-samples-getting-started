@@ -15,5 +15,9 @@ int main() {
 
   YourMessage(message);
 
+  while (true) {
+    continue;
+  }
+
   return 0;
 }

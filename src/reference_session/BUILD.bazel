@@ -10,6 +10,8 @@ load(
     "fuchsia_package",
 )
 
+load("@fuchsia_sdk//fuchsia/constraints/platforms:supported_platforms.bzl", "fuchsia_platforms")
+
 fuchsia_cc_binary(
     name = "reference_session_binary",
     srcs = [
@@ -37,10 +39,24 @@ fuchsia_component(
     deps = [":reference_session_binary"],
 )
 
+# TODO(b/349167727): Work on transitions to specify architecture in
+# fuchsia_product to avoid forking packages
+
 fuchsia_package(
-    name = "reference_session_pkg",
+    name = "reference_session_pkg_arm64",
     package_name = "reference_session",
     visibility = ["//visibility:public"],
+    platform = fuchsia_platforms.arm64,
+    components = [
+        ":reference_session",
+    ],
+)
+
+fuchsia_package(
+    name = "reference_session_pkg_x64",
+    package_name = "reference_session",
+    visibility = ["//visibility:public"],
+    platform = fuchsia_platforms.x64,
     components = [
         ":reference_session",
     ],

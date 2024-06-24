@@ -33,7 +33,7 @@ fuchsia_product(
     name = "main.vim3",
     board_config = "//products/reference/board_configuration:vim3",
     platform_artifacts = ":vim3_platform_artifacts",
-    product_config = "//products/reference/product_configuration",
+    product_config = "//products/reference/product_configuration:product_configuration_arm64",
 )
 
 genrule(
@@ -57,7 +57,7 @@ fuchsia_product(
     name = "main.x64",
     board_config = "//products/reference/board_configuration:x64",
     platform_artifacts = ":x64_platform_artifacts",
-    product_config = "//products/reference/product_configuration",
+    product_config = "//products/reference/product_configuration:product_configuration_x64",
 )
 
 fuchsia_product_bundle(
