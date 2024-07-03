@@ -17,11 +17,24 @@ fuchsia_cc_binary(
     srcs = [
         "hello_fuchsia.cc",
         "hello_fuchsia.h",
+        "GraphicalWindow.cc",
+        "GraphicalWindow.h",
         "main.cc",
     ],
     deps = [
         "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/fidl_cpp",
+        "@fuchsia_sdk//pkg/sys_cpp",
+        "@fuchsia_sdk//pkg/async-loop-cpp",
+        "@fuchsia_sdk//pkg/async-loop-default",
+        "@fuchsia_sdk//pkg/scenic_cpp",
+        "@fuchsia_sdk//pkg/fidl_cpp_wire",
         "@fuchsia_sdk//pkg/syslog",
+        "@fuchsia_sdk//pkg/fidl_cpp_v2",
+        "@fuchsia_sdk//pkg/component_incoming_cpp",
+        "@fuchsia_sdk//fidl/fuchsia.element:fuchsia.element_cpp",
+        "@fuchsia_sdk//fidl/fuchsia.ui.composition:fuchsia.ui.composition_cpp",
+        "@fuchsia_sdk//fidl/fuchsia.ui.views:fuchsia.ui.views_cpp",
     ],
 )
 

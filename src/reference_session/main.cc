@@ -4,8 +4,13 @@
 
 #include <string>
 #include <iostream>
+#include <lib/async-loop/cpp/loop.h>
+#include <lib/async-loop/default.h>
+#include <lib/sys/cpp/component_context.h>
+
 
 #include "hello_fuchsia.h"
+#include "GraphicalWindow.h"
 
 int main() {
   std::cout << "Welcome to Fuchsia!" << std::endl;
@@ -15,9 +20,9 @@ int main() {
 
   YourMessage(message);
 
-  while (true) {
-    continue;
-  }
-
+  async::Loop loop(&kAsyncLoopConfigAttachToCurrentThread);
+  auto reference_session_view =
+      std::make_unique<GraphicalWindow>();
+  loop.Run();
   return 0;
 }

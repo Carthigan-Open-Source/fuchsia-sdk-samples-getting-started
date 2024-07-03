@@ -11,4 +11,12 @@
 
         binary: "bin/reference_session_binary",
     },
+    use: [
+        {
+            protocol: [
+                "fuchsia.ui.composition.Flatland",
+                "fuchsia.element.GraphicalPresenter",
+            ],
+        },
+    ],
 }
