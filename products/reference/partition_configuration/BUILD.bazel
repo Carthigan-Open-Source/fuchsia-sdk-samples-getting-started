@@ -11,14 +11,12 @@ package(default_visibility = ["//visibility:public"])
 
 fuchsia_prebuilt_partitions_configuration(
     name = "vim3_partitions",
-    srcs = "@vim3_partitions//:files",
-    partitions_config = "@vim3_partitions//:partitions/partitions_config.json",
+    files = "@vim3_partitions//:files",
 )
 
 # TODO(b/345227964): Make partions_config optional since emulator doesn't need it
 
 fuchsia_prebuilt_partitions_configuration(
     name = "x64_partitions",
-    srcs = "@x64_partitions//:files",
-    partitions_config = "@x64_partitions//:partitions/partitions_config.json",
+    files = "@x64_partitions//:files",
 )

@@ -2,17 +2,17 @@
 # Do not modify manually. All changes will be overwritten.
 
 fuchsia/third_party/clang/linux-amd64
-	git_revision:87aed824567201924d06190033843ede42b14a8d
-	ClTg9ba-KSZ0WaZfQWDrzEq5c8-7QDlYrQQ-N-1SgacC
+	git_revision:6461b921fd06b1c812f1172685b8b7edc0608af7
+	qHmhvNzb-PACkwwbjIRPyIJ4O45poIT3vUR2QNpxOx4C
 
 fuchsia/third_party/clang/linux-arm64
-	git_revision:87aed824567201924d06190033843ede42b14a8d
-	8JIRcX5YsJrzjm-bQr5d1logYqlt8k90S2Ynj5DAf5MC
+	git_revision:6461b921fd06b1c812f1172685b8b7edc0608af7
+	Rem9xNAAC5wdMjm4qypWPjDDmoJXWuDBtl9_3fB1MrgC
 
 fuchsia/third_party/clang/mac-amd64
-	git_revision:87aed824567201924d06190033843ede42b14a8d
-	NKUQc2VxDsdCTNPK_sp_WAOm557_tiXhbd2BDxbqEW0C
+	git_revision:6461b921fd06b1c812f1172685b8b7edc0608af7
+	e0P-P6hT8PHd0Ggs7I_OT571X5dVIujJc94Q_UlZYEIC
 
 fuchsia/third_party/clang/windows-amd64
-	git_revision:87aed824567201924d06190033843ede42b14a8d
-	c8WRf5mDEdgRGvUjHCmt-Qh_k_0uNreoeqvV74cVnXoC
+	git_revision:6461b921fd06b1c812f1172685b8b7edc0608af7
+	91Tgzn-uMF9odVxZoXacn8yKoGtug2FLo0xVFcVp7ZQC
