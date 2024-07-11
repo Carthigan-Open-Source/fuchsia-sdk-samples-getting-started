@@ -13,14 +13,19 @@
 #include <lib/fidl/cpp/binding_set.h>
 
 class GraphicalWindow {
- public:
-  GraphicalWindow();
-  void Initialize();
- private:
-  fidl::SyncClient<fuchsia_ui_composition::Flatland> flatland_;
-  fidl::SyncClient<fuchsia_ui_composition::ParentViewportWatcher> parent_watcher_;
+  public:
+   explicit GraphicalWindow(async_dispatcher_t* dispatcher);
+   void CreateView();
 
-  static constexpr uint64_t kRootTransformId = 1;
+ private:
+  void GetLayout();
+  void DrawSquare(int32_t window_width, int32_t window_height, uint32_t square_size);
+  void OnGetLayout(fidl::Result<fuchsia_ui_composition::ParentViewportWatcher::GetLayout> &result);
+  async_dispatcher_t* dispatcher_;
+
+  fidl::Client<fuchsia_ui_composition::Flatland> flatland_;
+  fidl::Client<fuchsia_ui_composition::ParentViewportWatcher> parent_viewport_watcher_;
+  fidl::Client<fuchsia_element::GraphicalPresenter> presenter_;
 };
 
 #endif // FUCHSIA_SDK_EXAMPLES_GRAPHICAL_WINDOW_H_

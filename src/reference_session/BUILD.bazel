@@ -17,8 +17,8 @@ fuchsia_cc_binary(
     srcs = [
         "hello_fuchsia.cc",
         "hello_fuchsia.h",
-        "GraphicalWindow.cc",
-        "GraphicalWindow.h",
+        "graphical_window.cc",
+        "graphical_window.h",
         "main.cc",
     ],
     deps = [
