@@ -24,7 +24,7 @@ fuchsia_platform_artifacts(
 
 fuchsia_product(
     name = "main.vim3",
-    board_config = "//products/reference/board_configuration:vim3",
+    board_config = "//boards:vim3",
     platform_artifacts = ":vim3_platform_artifacts",
     product_config = "//products/reference/product_configuration:product_configuration_arm64",
 )
@@ -39,7 +39,7 @@ fuchsia_product_bundle(
     name = "reference.vim3",
     board_name = "vim3",
     main = "//products/reference:main.vim3",
-    partitions_config = "//products/reference/partition_configuration:vim3_partitions",
+    partitions_config = "//boards/partitions:vim3_partitions",
     product_bundle_name = "reference",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
@@ -48,7 +48,7 @@ fuchsia_product_bundle(
 
 fuchsia_product(
     name = "main.x64",
-    board_config = "//products/reference/board_configuration:x64",
+    board_config = "//boards:x64",
     platform_artifacts = ":x64_platform_artifacts",
     product_config = "//products/reference/product_configuration:product_configuration_x64",
 )
@@ -58,7 +58,7 @@ fuchsia_product_bundle(
     board_name = "x64",
     main = "//products/reference:main.x64",
     product_bundle_name = "reference",
-    partitions_config = "//products/reference/partition_configuration:x64_partitions",
+    partitions_config = "//boards/partitions:x64_partitions",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
     update_version_file = "//products/reference:version_file.txt",
