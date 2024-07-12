@@ -11,10 +11,10 @@ package(default_visibility = ["//visibility:public"])
 
 fuchsia_prebuilt_board_configuration(
     name = "vim3",
-    directory = "@vim3//:files",
+    directory = "@vim3//:all_files",
 )
 
 fuchsia_prebuilt_board_configuration(
     name = "x64",
-    directory = "@x64//:files"
+    directory = "@x64//:all_files"
 )

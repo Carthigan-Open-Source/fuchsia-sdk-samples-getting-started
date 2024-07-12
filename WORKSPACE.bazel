@@ -108,88 +108,50 @@ local_repository(
     path = "third_party/googletest",
 )
 
-# Assembly bundles. This include Assembly Input Bundles and Board Input Bundles.
-# These bundles will be used to assemble a test product.
-
-MINIMAL_BUNDLES_BUILD_CONTENT = """
-package(default_visibility = ["//visibility:public"])
-
-exports_files(
-    glob(
-        ['**/*'],
-        exclude_directories = 0
-    )
-)
-
-filegroup(
-    name = "platform_aibs_files",
-    srcs = glob(
-        ['built/artifacts/obj/bundles/assembly/**/*'],
-    )
-)
-
-"""
+# Platform Artifacts that are used to build products
 
 cipd_repository(
-    name = "minimal_bundles_arm64",
-    build_file_content = MINIMAL_BUNDLES_BUILD_CONTENT,
+    name = "platform_arm64",
     cipd_bin = "@cipd_tool//:cipd",
-    ensure_file = "//manifests:minimal_bundles_arm64.ensure",
+    ensure_file = "//manifests:platform_arm64.ensure",
+    exports_files = True,
 )
 
 cipd_repository(
-    name = "minimal_bundles_x64",
-    build_file_content = MINIMAL_BUNDLES_BUILD_CONTENT,
+    name = "platform_x64",
     cipd_bin = "@cipd_tool//:cipd",
-    ensure_file = "//manifests:minimal_bundles_x64.ensure",
+    ensure_file = "//manifests:platform_x64.ensure",
+    exports_files = True,
 )
 
-BUILD_CONTENT = """
-
-package(default_visibility = ["//visibility:public"])
-
-exports_files(
-    glob(
-        ['**/*'],
-        exclude_directories = 0
-    )
-)
-
-filegroup(
-    name = "files",
-    srcs = glob(
-        ['**/*'],
-    )
-)
-"""
 cipd_repository(
     name = "vim3",
-    build_file_content = BUILD_CONTENT,
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:vim3.ensure",
+    exports_files = True,
 )
 
 cipd_repository(
     name = "x64",
-    build_file_content = BUILD_CONTENT,
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:x64.ensure",
+    exports_files = True,
 )
 
 cipd_repository(
     name = "x64_partitions",
-    build_file_content = BUILD_CONTENT,
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:x64_partitions.ensure",
     # content_root is added so that cipd does not think the directory
     # partitions_config.json is in is the partitions config
     content_root = "partitions",
+    exports_files = True,
 )
 
 cipd_repository(
     name = "vim3_partitions",
-    build_file_content = BUILD_CONTENT,
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:vim3_partitions.ensure",
     content_root = "partitions",
+    exports_files = True,
 )

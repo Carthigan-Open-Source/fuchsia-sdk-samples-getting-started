@@ -11,12 +11,12 @@ package(default_visibility = ["//visibility:public"])
 
 fuchsia_prebuilt_partitions_configuration(
     name = "vim3_partitions",
-    files = "@vim3_partitions//:files",
+    files = "@vim3_partitions//:all_files",
 )
 
 # TODO(b/345227964): Make partions_config optional since emulator doesn't need it
 
 fuchsia_prebuilt_partitions_configuration(
     name = "x64_partitions",
-    files = "@x64_partitions//:files",
+    files = "@x64_partitions//:all_files",
 )

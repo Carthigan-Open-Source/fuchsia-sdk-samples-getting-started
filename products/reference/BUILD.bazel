@@ -7,26 +7,19 @@ load(
     "fuchsia_platform_artifacts",
     "fuchsia_product_bundle",
     "fuchsia_product",
-    "fuchsia_product_image",
 )
 
 package(default_visibility = ["//visibility:public"])
 
-# TODO(b/343731441): Platform AIB Bundle path must be fixed from being nested
-_PLATFORM_AIBS_PATH_ARM64 = "@minimal_bundles_arm64//:built/artifacts/obj/bundles/assembly"
-_PLATFORM_AIBS_PATH_X64 = "@minimal_bundles_x64//:built/artifacts/obj/bundles/assembly"
-
 # Define platform AIBs
 fuchsia_platform_artifacts(
     name = "vim3_platform_artifacts",
-    directory = _PLATFORM_AIBS_PATH_ARM64,
-    files = "@minimal_bundles_arm64//:platform_aibs_files",
+    files = "@platform_arm64//:all_files",
 )
 
 fuchsia_platform_artifacts(
     name = "x64_platform_artifacts",
-    directory = _PLATFORM_AIBS_PATH_X64,
-    files = "@minimal_bundles_x64//:platform_aibs_files",
+    files = "@platform_x64//:all_files",
 )
 
 fuchsia_product(
