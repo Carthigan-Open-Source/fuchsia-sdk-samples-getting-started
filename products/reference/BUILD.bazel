@@ -11,21 +11,10 @@ load(
 
 package(default_visibility = ["//visibility:public"])
 
-# Define platform AIBs
-fuchsia_platform_artifacts(
-    name = "vim3_platform_artifacts",
-    files = "@platform_arm64//:all_files",
-)
-
-fuchsia_platform_artifacts(
-    name = "x64_platform_artifacts",
-    files = "@platform_x64//:all_files",
-)
-
 fuchsia_product(
     name = "main.vim3",
     board_config = "//boards:vim3",
-    platform_artifacts = ":vim3_platform_artifacts",
+    platform_artifacts = "//platform:vim3_platform_artifacts",
     product_config = "//products/reference/product_configuration:product_configuration_arm64",
 )
 
@@ -49,7 +38,7 @@ fuchsia_product_bundle(
 fuchsia_product(
     name = "main.x64",
     board_config = "//boards:x64",
-    platform_artifacts = ":x64_platform_artifacts",
+    platform_artifacts = "//platform:x64_platform_artifacts",
     product_config = "//products/reference/product_configuration:product_configuration_x64",
 )
 

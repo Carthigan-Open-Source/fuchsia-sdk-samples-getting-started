@@ -1,3 +1,7 @@
+# Copyright 2024 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
 load(
     "@fuchsia_sdk//fuchsia:assembly.bzl",
     "fuchsia_platform_artifacts",
@@ -8,26 +12,15 @@ load(
 
 package(default_visibility = ["//visibility:public"])
 
-# Define platform AIBs
-fuchsia_platform_artifacts(
-    name = "vim3_platform_artifacts",
-    files = "@platform_arm64//:files",
-)
-
-fuchsia_platform_artifacts(
-    name = "x64_platform_artifacts",
-    files = "@platform_x64//:files",
-)
-
-# My Product
+# Your Product
 
 # fuchsia_product(
 #     name = "",
 #     board_config = "",
 #     platform_artifacts = "",
-#     product_config = "",
+#     product_config = my_product_config,
 # )
-
+#
 # fuchsia_product_bundle(
 #     name = "",
 #     board_name = "",
@@ -37,7 +30,23 @@ fuchsia_platform_artifacts(
 #     repository_keys = "",
 #     update_epoch = "",
 #     update_version_file = "",
+#     // Virtual devices is only needed for emulating a single device
 #     virtual_devices = [
 #         "",
 #     ],
+# )
+
+# Your Product Configuration
+#
+# fuchsia_product_configuration(
+#     name = "",
+#     product_config_json = {
+#       "platform": {
+#
+#       },
+#       "product": {
+#
+#       },
+#     },
+#     base_packages = [""],
 # )

@@ -48,4 +48,3 @@ fuchsia_product_configuration(
     product_config_json = _reference_product_config,
     base_packages = ["//src/reference_session:reference_session_pkg_x64"]
 )
-
