@@ -88,8 +88,8 @@ Do the following:
 ## Building and flashing the reference product to vim3
 
 Once you have downloaded the toolchain, you will be able to build products.
-Here, you will need a vim3 plugged into your computer to build and flash a 
-product bundle to it.
+Here, you will need a vim3 plugged into your computer to build and flash a
+product bundle to it. Remote desktops may not allow for flashing to vim3.
 
 1. Make sure the device is in fastboot:
 
@@ -175,12 +175,22 @@ Something else you can do is boot the product in an emulator
    tools/bazel run products/reference:emulator.x64.emu
    ```
 
+   Optionally, if you want to ssh into the emulator instead of
+   using the terminal window, use the following command.
+
+   ```posix-terminal
+   tools/ffx target ssh
+   ```
+
 ## Running a session on the emulator
 
 A session is a component. Each Fuchsia product builds its user experience
 within a session
 
-1. Once your emulator is running, run this command to check your session
+1. Once your emulator is running, you can see that a terminal window pops up on
+the screen that shows a fuchsia colored square in the middle. This is part of
+the session that automatically runs when you run the product. Run
+the following command to see the logs of your session.
 
    ```posix-terminal
    tools/ffx log --filter reference_session
@@ -193,12 +203,32 @@ within a session
    [01546.453896][session:session] INFO: Develop on Fuchsia!
    ```
 
+   Optionally, to stop the session, run the following command
+
+   ```posix-terminal
+   tools/ffx session stop
+   ```
+
+   Once the session is stopped, you should be able to use the terminal window,
+   which lets you interact with Fuchsia. The terminal window is the same window
+   in which the fuchsia colored square was drawn.
+
+   To restart the session, run the following command
+
+   ```posix-terminal
+   tools/ffx session start
+   ```
+
 Now, feel free to add your own message to this binary that the session's component runs
+and change the color of the square in these following files, respectively.
 
    ```posix-terminal
    src/reference_session:main.cc
    ```
 
+   ```posix-terminal
+   src/reference_session:graphical_window.cc
+   ```
 <!-- Reference links -->
 
 [clang]: https://clang.llvm.org

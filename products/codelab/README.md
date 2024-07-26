@@ -4,7 +4,7 @@ This codelab explains how you can create your own product bundle and
 build your target with a custom configuration.
 
 A Fuchsia product bundle includes system images, packages, and metadata that can be
-used to flash, emulate, or update a Fuchsia target. Product Bundles aare uilt by
+used to flash, emulate, or update a Fuchsia target. Product Bundles are built by
 providing:
 
 * Product configurations which describe the user experience
