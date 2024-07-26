@@ -4,9 +4,13 @@
 
 load(
     "@fuchsia_sdk//fuchsia:assembly.bzl",
+    "BUILD_TYPES",
+    "INPUT_DEVICE_TYPE",
     "fuchsia_platform_artifacts",
     "fuchsia_product_bundle",
     "fuchsia_product",
+    "fuchsia_product_configuration",
+    "fuchsia_virtual_device",
 )
 
 package(default_visibility = ["//visibility:public"])
@@ -15,7 +19,7 @@ fuchsia_product(
     name = "main.vim3",
     board_config = "//boards:vim3",
     platform_artifacts = "//platform:vim3_platform_artifacts",
-    product_config = "//products/reference/product_configuration:product_configuration_arm64",
+    product_config = "//products/reference:product_configuration_arm64",
 )
 
 genrule(
@@ -39,7 +43,7 @@ fuchsia_product(
     name = "main.x64",
     board_config = "//boards:x64",
     platform_artifacts = "//platform:x64_platform_artifacts",
-    product_config = "//products/reference/product_configuration:product_configuration_x64",
+    product_config = "//products/reference:product_configuration_x64",
 )
 
 fuchsia_product_bundle(
@@ -52,6 +56,48 @@ fuchsia_product_bundle(
     update_epoch = "1",
     update_version_file = "//products/reference:version_file.txt",
     virtual_devices = [
-        "//products/reference/virtual_device_configuration:reference_virtual_device",
+        "//products/reference:reference_virtual_device",
     ],
+)
+
+_reference_product_config = {
+    "platform": {
+        "build_type": BUILD_TYPES.ENG,
+        "ui": {
+            "enabled": True,
+            "supported_input_devices": [
+                INPUT_DEVICE_TYPE.BUTTON,
+                INPUT_DEVICE_TYPE.TOUCHSCREEN,
+            ],
+        },
+        "session": {
+            "enabled": True,
+        }
+    },
+    "product": {
+        "info": {
+            "name": "reference",
+            "model": "reference",
+            "manufacturer": "Fuchsia",
+        },
+        "session_url": "fuchsia-pkg://fuchsia.com/reference_session#meta/reference_session.cm",
+    },
+}
+
+fuchsia_product_configuration(
+    name = "product_configuration_arm64",
+    product_config_json = _reference_product_config,
+    base_packages = ["//src/reference_session:reference_session_pkg_arm64"]
+)
+
+fuchsia_product_configuration(
+    name = "product_configuration_x64",
+    product_config_json = _reference_product_config,
+    base_packages = ["//src/reference_session:reference_session_pkg_x64"]
+)
+
+fuchsia_virtual_device(
+    name = "reference_virtual_device",
+    arch = "x64",
+    device_name = "reference",
 )

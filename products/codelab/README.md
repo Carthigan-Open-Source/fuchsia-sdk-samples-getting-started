@@ -57,10 +57,10 @@ one of the partitions configurations for your product.
 
 ## Specify product configuration
 
-In the `//products/reference/product_configuration/BUILD.bazel` there is a
-Bazel rule that was written for the existing reference product. Using this file as
-an example, you can make your own product definition in the
-`//products/codelab/BUILD.bazel` directory. See the
+In the `//products/reference/BUILD.bazel` there is a Bazel rule called
+`fuchsia_product_configuration` that was written for the existing reference
+product. Using this as an example, you can make your own product definition
+in the `//products/codelab/BUILD.bazel` file. See the
 [ProductConfig][product-config-ref] for a list of supported fields for the
 `product_config` attribute.
 
