@@ -76,14 +76,14 @@ Do the following:
 
    ```none {:.devsite-disable-click-to-copy}
    $ tools/ffx sdk version
-   21.20240617.2.1
+   21.20240623.2.1
    ```
 
    At this point, you only need to confirm that you can run `ffx` commands
    without error.
 
-   Note: The output above shows the version `21.20240617.2.1`, which
-   indicates that this SDK was built and published on June 17, 2024.
+   Note: The output above shows the version `21.20240623.2.1`, which
+   indicates that this SDK was built and published on June 23, 2024.
 
 ## Building and flashing the reference product to vim3
 
@@ -172,7 +172,7 @@ Something else you can do is boot the product in an emulator
 1. Build and start the emulator
 
    ```posix-terminal
-   tools/bazel run products/reference:emulator.x64.emu
+   tools/bazel run products/reference:reference.x64.emu
    ```
 
    Optionally, if you want to ssh into the emulator instead of
@@ -209,15 +209,7 @@ the following command to see the logs of your session.
    tools/ffx session stop
    ```
 
-   Once the session is stopped, you should be able to use the terminal window,
-   which lets you interact with Fuchsia. The terminal window is the same window
-   in which the fuchsia colored square was drawn.
-
-   To restart the session, run the following command
-
-   ```posix-terminal
-   tools/ffx session start
-   ```
+   You will see that the terminal window no longer has the colored square.
 
 Now, feel free to add your own message to this binary that the session's component runs
 and change the color of the square in these following files, respectively.
@@ -229,6 +221,8 @@ and change the color of the square in these following files, respectively.
    ```posix-terminal
    src/reference_session:graphical_window.cc
    ```
+
+Close the terminal window and rerun the emulator to test your changes.
 <!-- Reference links -->
 
 [clang]: https://clang.llvm.org
