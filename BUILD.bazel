@@ -1,0 +1,18 @@
+# Copyright 2024 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load(
+    "@fuchsia_infra//infra:infra.bzl",
+    "fuchsia_builder_group",
+)
+
+fuchsia_builder_group(
+    name = "infra",
+    build_only = [
+        "//products/reference:reference.x64",
+        "//products/reference:reference.vim3",
+    ],
+    test_groups = [],
+    cipd_uploads = [],
+)
