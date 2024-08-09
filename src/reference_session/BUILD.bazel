@@ -9,7 +9,6 @@ load(
     "fuchsia_component_manifest",
     "fuchsia_package",
 )
-
 load("@fuchsia_sdk//fuchsia/constraints/platforms:supported_platforms.bzl", "fuchsia_platforms")
 
 fuchsia_cc_binary(

@@ -6,8 +6,8 @@
 #include <fidl/examples.routing.echo/cpp/fidl.h>
 #include <lib/async-loop/cpp/loop.h>
 #include <lib/async-loop/default.h>
-#include <lib/inspect/component/cpp/component.h>
 #include <lib/component/outgoing/cpp/outgoing_directory.h>
+#include <lib/inspect/component/cpp/component.h>
 #include <lib/syslog/global.h>
 // [END imports]
 
@@ -19,11 +19,12 @@ struct EchoConnectionStats {
 
 // Handler for incoming FIDL protocol requests
 class EchoImplementation : public fidl::Server<examples_routing_echo::Echo> {
- public:
+public:
   // The handler for `examples.routing.echo/Echo.EchoString` requests.
   //
   // Replies back to the caller with the original request value.
-  void EchoString(EchoStringRequest& request, EchoStringCompleter::Sync& completer) override {
+  void EchoString(EchoStringRequest &request,
+                  EchoStringCompleter::Sync &completer) override {
     // Increment connection stats on each request
     stats_->total_requests.Add(1);
     stats_->bytes_processed.Add(request.value()->size());
@@ -31,7 +32,8 @@ class EchoImplementation : public fidl::Server<examples_routing_echo::Echo> {
   }
 
   // Called when the FIDL connection is torn down.
-  void OnUnbound(fidl::UnbindInfo info, fidl::ServerEnd<examples_routing_echo::Echo> server_end) {
+  void OnUnbound(fidl::UnbindInfo info,
+                 fidl::ServerEnd<examples_routing_echo::Echo> server_end) {
     if (info.is_user_initiated()) {
       return;
     }
@@ -48,9 +50,10 @@ class EchoImplementation : public fidl::Server<examples_routing_echo::Echo> {
 };
 // [END handler]
 
-int main(int argc, const char** argv) {
+int main(int argc, const char **argv) {
   async::Loop loop(&kAsyncLoopConfigAttachToCurrentThread);
-  component::OutgoingDirectory outgoing = component::OutgoingDirectory(loop.dispatcher());
+  component::OutgoingDirectory outgoing =
+      component::OutgoingDirectory(loop.dispatcher());
 
   // Initialize inspect
   inspect::ComponentInspector inspector(loop.dispatcher(), {});
@@ -58,29 +61,34 @@ int main(int argc, const char** argv) {
 
   // [START echo_instance]
   // Serve the Echo protocol
-  std::unique_ptr<EchoImplementation> echo_instance = std::make_unique<EchoImplementation>();
+  std::unique_ptr<EchoImplementation> echo_instance =
+      std::make_unique<EchoImplementation>();
   // [END echo_instance]
-  zx::result result = outgoing.AddProtocol<examples_routing_echo::Echo>(std::move(echo_instance));
+  zx::result result = outgoing.AddProtocol<examples_routing_echo::Echo>(
+      std::move(echo_instance));
   if (result.is_error()) {
-    FX_LOGF(ERROR, "echo_server", "Failed to add Echo protocol: %s", result.status_string());
+    FX_LOGF(ERROR, "echo_server", "Failed to add Echo protocol: %s",
+            result.status_string());
     return -1;
   }
 
   result = outgoing.ServeFromStartupInfo();
   if (result.is_error()) {
-    FX_LOGF(ERROR, "echo_server", "Failed to serve outgoing directory: %s", result.status_string());
+    FX_LOGF(ERROR, "echo_server", "Failed to serve outgoing directory: %s",
+            result.status_string());
     return -1;
   }
 
   // [START add_properties]
   // Create request tracking properties
-  inspect::Node& root_node = inspector.root();
+  inspect::Node &root_node = inspector.root();
   auto total_requests = root_node.CreateUint("total_requests", 0);
   auto bytes_processed = root_node.CreateUint("bytes_processed", 0);
-  echo_instance->stats_ = std::make_unique<EchoConnectionStats>(EchoConnectionStats{
-    std::move(bytes_processed),
-    std::move(total_requests),
-  });
+  echo_instance->stats_ =
+      std::make_unique<EchoConnectionStats>(EchoConnectionStats{
+          std::move(bytes_processed),
+          std::move(total_requests),
+      });
   // [END add_properties]
 
   // Component is serving and ready to handle incoming requests

@@ -7,8 +7,8 @@ load(
     "BUILD_TYPES",
     "INPUT_DEVICE_TYPE",
     "fuchsia_platform_artifacts",
-    "fuchsia_product_bundle",
     "fuchsia_product",
+    "fuchsia_product_bundle",
     "fuchsia_product_configuration",
     "fuchsia_virtual_device",
 )
@@ -72,7 +72,7 @@ _reference_product_config = {
         },
         "session": {
             "enabled": True,
-        }
+        },
     },
     "product": {
         "info": {
@@ -87,13 +87,13 @@ _reference_product_config = {
 fuchsia_product_configuration(
     name = "product_configuration_arm64",
     product_config_json = _reference_product_config,
-    base_packages = ["//src/reference_session:reference_session_pkg_arm64"]
+    base_packages = ["//src/reference_session:reference_session_pkg_arm64"],
 )
 
 fuchsia_product_configuration(
     name = "product_configuration_x64",
     product_config_json = _reference_product_config,
-    base_packages = ["//src/reference_session:reference_session_pkg_x64"]
+    base_packages = ["//src/reference_session:reference_session_pkg_x64"],
 )
 
 fuchsia_virtual_device(

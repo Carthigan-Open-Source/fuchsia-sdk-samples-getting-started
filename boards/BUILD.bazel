@@ -16,5 +16,5 @@ fuchsia_prebuilt_board_configuration(
 
 fuchsia_prebuilt_board_configuration(
     name = "x64",
-    directory = "@x64//:all_files"
+    directory = "@x64//:all_files",
 )

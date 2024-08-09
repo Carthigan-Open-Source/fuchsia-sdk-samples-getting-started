@@ -13,14 +13,15 @@
 // [END imports]
 
 // [START main_body]
-int main(int argc, const char* argv[], char* envp[]) {
+int main(int argc, const char *argv[], char *envp[]) {
   // [START_EXCLUDE silent]
   // TODO(fxbug.dev/97170): Consider migrating to async FIDL API
   // [END_EXCLUDE]
   // Connect to FIDL protocol
   zx::result client_end = component::Connect<examples_routing_echo::Echo>();
   if (!client_end.is_ok()) {
-    FX_LOGF(ERROR, "echo_client", "Error connecting to Echo protocol: %s", client_end.status_string());
+    FX_LOGF(ERROR, "echo_client", "Error connecting to Echo protocol: %s",
+            client_end.status_string());
     return -1;
   }
   fidl::SyncClient client{std::move(*client_end)};

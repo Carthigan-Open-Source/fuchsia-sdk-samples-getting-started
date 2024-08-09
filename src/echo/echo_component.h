@@ -11,9 +11,9 @@
 
 namespace echo {
 
-std::string greeting(std::vector<std::string>& names);
+std::string greeting(std::vector<std::string> &names);
 
-}  // namespace echo
+} // namespace echo
 // [END greeting]
 
-#endif  // FUCHSIA_SDK_EXAMPLES_ECHO_ECHO_COMPONENT_H_
+#endif // FUCHSIA_SDK_EXAMPLES_ECHO_ECHO_COMPONENT_H_

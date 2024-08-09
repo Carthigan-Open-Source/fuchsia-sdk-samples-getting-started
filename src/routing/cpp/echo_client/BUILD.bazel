@@ -42,7 +42,7 @@ fuchsia_component(
     name = "echo_client_component",
     component_name = "echo_client_component",
     deps = [
-        ':echo_client_cpp',
+        ":echo_client_cpp",
     ],
     manifest = ":manifest",
     visibility = ["//visibility:public"],

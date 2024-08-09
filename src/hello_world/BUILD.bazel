@@ -9,8 +9,8 @@ load(
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
-    "fuchsia_test_package",
     "fuchsia_select",
+    "fuchsia_test_package",
 )
 
 fuchsia_cc_binary(
@@ -51,10 +51,10 @@ fuchsia_cc_test(
     srcs = ["hello_test.cc"],
     deps = [] + fuchsia_select({
         "@platforms//os:fuchsia": [
-        "@fuchsia_sdk//pkg/fdio",
-        "@fuchsia_sdk//pkg/syslog",
+            "@fuchsia_sdk//pkg/fdio",
+            "@fuchsia_sdk//pkg/syslog",
         ],
-    })
+    }),
 )
 
 fuchsia_cc_test(
@@ -63,9 +63,10 @@ fuchsia_cc_test(
     srcs = ["hello_gtest.cc"],
     deps = ["@com_google_googletest//:gtest_main"] + fuchsia_select({
         "@platforms//os:fuchsia": [
-        "@fuchsia_sdk//pkg/fdio",
-        "@fuchsia_sdk//pkg/syslog",
-    ]})
+            "@fuchsia_sdk//pkg/fdio",
+            "@fuchsia_sdk//pkg/syslog",
+        ],
+    }),
 )
 
 fuchsia_test_package(

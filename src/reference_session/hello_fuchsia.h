@@ -7,6 +7,6 @@
 
 #include <string>
 
-void YourMessage(const std::string& message);
+void YourMessage(const std::string &message);
 
-#endif  // FUCHSIA_SDK_EXAMPLES_HELLO_FUCHSIA_H_
+#endif // FUCHSIA_SDK_EXAMPLES_HELLO_FUCHSIA_H_

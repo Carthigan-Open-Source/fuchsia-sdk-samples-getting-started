@@ -5,8 +5,8 @@
 # [START imports]
 load(
     "@fuchsia_sdk//fuchsia:defs.bzl",
-    "fuchsia_fidl_llcpp_library",
     "fuchsia_fidl_library",
+    "fuchsia_fidl_llcpp_library",
 )
 # [END imports]
 

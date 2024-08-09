@@ -10,8 +10,8 @@ load(
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
-    "fuchsia_test_package",
     "fuchsia_select",
+    "fuchsia_test_package",
 )
 #[END imports]
 
@@ -25,9 +25,10 @@ fuchsia_cc_binary(
     ],
     deps = [] + fuchsia_select({
         "@platforms//os:fuchsia": [
-        "@fuchsia_sdk//pkg/fdio",
-        "@fuchsia_sdk//pkg/syslog",
-    ]})
+            "@fuchsia_sdk//pkg/fdio",
+            "@fuchsia_sdk//pkg/syslog",
+        ],
+    }),
 )
 
 fuchsia_component_manifest(
@@ -69,9 +70,10 @@ fuchsia_cc_test(
     visibility = ["//visibility:public"],
     deps = ["@com_google_googletest//:gtest_main"] + fuchsia_select({
         "@platforms//os:fuchsia": [
-        "@fuchsia_sdk//pkg/fdio",
-        "@fuchsia_sdk//pkg/syslog",
-    ]}),
+            "@fuchsia_sdk//pkg/fdio",
+            "@fuchsia_sdk//pkg/syslog",
+        ],
+    }),
 )
 
 fuchsia_test_package(

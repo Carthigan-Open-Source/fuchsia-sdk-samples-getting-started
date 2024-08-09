@@ -13,7 +13,7 @@
 #include "echo_component.h"
 
 // [START main]
-int main(int argc, const char* argv[], char* envp[]) {
+int main(int argc, const char *argv[], char *envp[]) {
   // Read program arguments, and exclude the binary name in argv[0]
   std::vector<std::string> arguments;
   arguments.resize(0);
@@ -22,7 +22,7 @@ int main(int argc, const char* argv[], char* envp[]) {
   }
 
   // Include environment variables
-  const char* favorite_animal = std::getenv("FAVORITE_ANIMAL");
+  const char *favorite_animal = std::getenv("FAVORITE_ANIMAL");
   if (favorite_animal != NULL) {
     arguments.push_back(favorite_animal);
   }

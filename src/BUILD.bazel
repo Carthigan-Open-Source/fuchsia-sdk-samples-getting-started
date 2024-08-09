@@ -3,12 +3,12 @@
 # found in the LICENSE file.
 
 load(
-    "@fuchsia_sdk//fuchsia:defs.bzl",
-    "fuchsia_package_group",
-)
-load(
     "@fuchsia_infra//infra:infra.bzl",
     "fuchsia_test_group",
+)
+load(
+    "@fuchsia_sdk//fuchsia:defs.bzl",
+    "fuchsia_package_group",
 )
 
 fuchsia_package_group(
