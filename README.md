@@ -45,26 +45,6 @@ Do the following:
    scripts/bootstrap.sh
    ```
 
-1. Download the SDK toolchain:
-
-   ```posix-terminal
-   tools/bazel build @fuchsia_sdk//:fuchsia_toolchain_sdk
-   ```
-
-   This command may take a few minutes to download all the tools and
-   dependencies, such as [Clang]{:.external} and
-   [Fuchsia IDK][fuchsia-idk] (which includes the `ffx` tool).
-
-   When finished successfully, it prints output similar to the following:
-
-   ```none {:.devsite-disable-click-to-copy}
-   $ tools/bazel build @fuchsia_sdk//:fuchsia_toolchain_sdk
-   ...
-   INFO: Elapsed time: 25.063s, Critical Path: 0.03s
-   INFO: 1 process: 1 internal.
-   INFO: Build completed successfully, 1 total action
-   ```
-
 1. To verify that you can use the `ffx` tool in your environment, run the
    following command:
 
@@ -108,8 +88,8 @@ product bundle to it. Remote desktops may not allow for flashing to vim3.
    ```posix-terminal
    NAME                      SERIAL          TYPE       STATE      ADDRS/IP                            RCS
    fuchsia-c863-1474-66db    c863147466db    Unknown    Fastboot    [fe80::37a4:2a98:628b:3687%eth0,    Y
-                                                                 172.16.243.55]           
-   ```          
+                                                                 172.16.243.55]
+   ```
 
 1. Flash and build the reference product:
 

@@ -6,7 +6,6 @@ load(
     "@fuchsia_sdk//fuchsia:assembly.bzl",
     "BUILD_TYPES",
     "INPUT_DEVICE_TYPE",
-    "fuchsia_platform_artifacts",
     "fuchsia_product",
     "fuchsia_product_bundle",
     "fuchsia_product_configuration",
@@ -50,8 +49,8 @@ fuchsia_product_bundle(
     name = "reference.x64",
     board_name = "x64",
     main = "//products/reference:main.x64",
-    product_bundle_name = "reference",
     partitions_config = "//boards/partitions:x64_partitions",
+    product_bundle_name = "reference",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
     update_version_file = "//products/reference:version_file.txt",
@@ -73,6 +72,9 @@ _reference_product_config = {
         "session": {
             "enabled": True,
         },
+        "development_support": {
+            "include_netsvc": True,
+        },
     },
     "product": {
         "info": {
@@ -86,14 +88,14 @@ _reference_product_config = {
 
 fuchsia_product_configuration(
     name = "product_configuration_arm64",
-    product_config_json = _reference_product_config,
     base_packages = ["//src/reference_session:reference_session_pkg_arm64"],
+    product_config_json = _reference_product_config,
 )
 
 fuchsia_product_configuration(
     name = "product_configuration_x64",
-    product_config_json = _reference_product_config,
     base_packages = ["//src/reference_session:reference_session_pkg_x64"],
+    product_config_json = _reference_product_config,
 )
 
 fuchsia_virtual_device(
