@@ -10,7 +10,7 @@ load(
     "fuchsia_component_manifest",
     "fuchsia_package",
     "fuchsia_select",
-    "fuchsia_test_package",
+    "fuchsia_unittest_package",
 )
 
 fuchsia_cc_binary(
@@ -69,12 +69,12 @@ fuchsia_cc_test(
     }),
 )
 
-fuchsia_test_package(
+fuchsia_unittest_package(
     name = "test_pkg",
     package_name = "hello_test",
     visibility = ["//visibility:public"],
-    test_components = [
-        ":hello_gtest_autogen_component",
-        ":hello_test_autogen_component",
+    unit_tests = [
+        ":hello_gtest",
+        ":hello_test",
     ],
 )

@@ -11,7 +11,7 @@ load(
     "fuchsia_component_manifest",
     "fuchsia_package",
     "fuchsia_select",
-    "fuchsia_test_package",
+    "fuchsia_unittest_package",
 )
 #[END imports]
 
@@ -76,12 +76,12 @@ fuchsia_cc_test(
     }),
 )
 
-fuchsia_test_package(
+fuchsia_unittest_package(
     name = "test_pkg",
     package_name = "echo_unittests",
     visibility = ["//visibility:public"],
-    test_components = [
-        ":echo_unittests_autogen_component",
+    unit_tests = [
+        ":echo_unittests",
     ],
 )
 #[END unittest]
