@@ -5,9 +5,6 @@
 load(
     "@fuchsia_sdk//fuchsia:assembly.bzl",
     "fuchsia_platform_artifacts",
-    "fuchsia_product",
-    "fuchsia_product_bundle",
-    "fuchsia_product_image",
 )
 
 package(default_visibility = ["//visibility:public"])
