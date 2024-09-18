@@ -27,6 +27,7 @@ fuchsia_test_group(
 fuchsia_builder_group(
     name = "infra",
     build_only = [
+        "//src:fuchsia_samples",
     ],
     test_groups = [
         ":tests_reference_x64",
