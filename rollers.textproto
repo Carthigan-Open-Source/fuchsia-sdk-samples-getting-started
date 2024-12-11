@@ -75,6 +75,10 @@ rollers: [
         {
           path: "manifests/x64.ensure"
           packages: ["fuchsia/assembly/boards/x64"]
+        },
+        {
+          path: "manifests/rules_fuchsia.ensure"
+          packages: ["fuchsia/development/rules_fuchsia"]
         }
       ]
       tag: "version"
