@@ -2,5 +2,5 @@
 # Do not modify manually. All changes will be overwritten.
 
 fuchsia/assembly/platform/arm64
-	version:27.20250207.5.1
+	git_revision:60838b590d01cb7e01bb77864bf534c8a549a927
 	_jV7Zxs42amt1viVk5wfnotWJsPJSHgA48sI6VhmmfAC

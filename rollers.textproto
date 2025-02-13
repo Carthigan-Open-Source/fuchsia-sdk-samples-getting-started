@@ -90,7 +90,7 @@ rollers: [
           packages: ["fuchsia/development/rules_fuchsia"]
         }
       ]
-      tag: "version"
+      tag: "git_revision"
       ref: "latest"
     }
     schedule: "with 2h interval"
