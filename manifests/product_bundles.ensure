@@ -1,3 +1,3 @@
 $ResolvedVersions product_bundles.resolved
 $VerifiedPlatform linux-x64 linux-x64 mac-x64 windows-x64
-fuchsia/development/product_bundles/v2 git_revision:4d23febdb3caf15f95eb953edaa5de41f4d495e0
+fuchsia/development/product_bundles/v2 git_revision:2424c0e3172bdb7c94c271afa5c0ea2605c278b5
