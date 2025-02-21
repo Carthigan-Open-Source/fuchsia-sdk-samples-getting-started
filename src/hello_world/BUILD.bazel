@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 load(
-    "@fuchsia_sdk//fuchsia:defs.bzl",
+    "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
     "fuchsia_cc_test",
     "fuchsia_component",
@@ -39,10 +39,10 @@ fuchsia_component(
 fuchsia_package(
     name = "pkg",
     package_name = "hello_world",
-    visibility = ["//visibility:public"],
     components = [
         ":component",
     ],
+    visibility = ["//visibility:public"],
 )
 
 fuchsia_cc_test(
@@ -72,9 +72,9 @@ fuchsia_cc_test(
 fuchsia_unittest_package(
     name = "test_pkg",
     package_name = "hello_test",
-    visibility = ["//visibility:public"],
     unit_tests = [
         ":hello_gtest",
         ":hello_test",
     ],
+    visibility = ["//visibility:public"],
 )

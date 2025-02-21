@@ -4,7 +4,7 @@
 
 # [START imports]
 load(
-    "@fuchsia_sdk//fuchsia:defs.bzl",
+    "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
@@ -29,22 +29,22 @@ fuchsia_component(
 fuchsia_package(
     name = "pkg",
     package_name = "components_routing_example",
-    visibility = ["//visibility:public"],
     components = [
         ":echo_realm",
         "//src/routing/cpp/echo_client:echo_client_component",
         "//src/routing/cpp/echo_server:echo_server_component",
     ],
+    visibility = ["//visibility:public"],
 )
 # [END package]
 
 fuchsia_package(
     name = "inspect_pkg",
     package_name = "components_inspect_example",
-    visibility = ["//visibility:public"],
     components = [
         ":echo_realm",
         "//src/routing/cpp/echo_client:echo_client_component",
         "//src/routing/cpp/inspect_server:inspect_server_component",
     ],
+    visibility = ["//visibility:public"],
 )

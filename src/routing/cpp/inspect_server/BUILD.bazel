@@ -4,7 +4,7 @@
 
 # [START imports]
 load(
-    "@fuchsia_sdk//fuchsia:defs.bzl",
+    "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
     "fuchsia_component",
     "fuchsia_component_manifest",
@@ -23,10 +23,10 @@ fuchsia_cc_binary(
         "@fuchsia_sdk//pkg/async-loop",
         "@fuchsia_sdk//pkg/async-loop-cpp",
         "@fuchsia_sdk//pkg/async-loop-default",
+        "@fuchsia_sdk//pkg/component_outgoing_cpp",
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/inspect",
         "@fuchsia_sdk//pkg/inspect_component_cpp",
-        "@fuchsia_sdk//pkg/component_outgoing_cpp",
         "@fuchsia_sdk//pkg/syslog",
     ],
 )

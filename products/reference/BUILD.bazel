@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 load(
-    "@fuchsia_sdk//fuchsia:assembly.bzl",
+    "@rules_fuchsia//fuchsia:assembly.bzl",
     "BUILD_TYPES",
     "INPUT_DEVICE_TYPE",
     "fuchsia_product",
@@ -84,7 +84,7 @@ _reference_product_config = {
         },
         "session": {
             "url": "fuchsia-pkg://fuchsia.com/reference_session#meta/reference_session.cm",
-        }
+        },
     },
 }
 

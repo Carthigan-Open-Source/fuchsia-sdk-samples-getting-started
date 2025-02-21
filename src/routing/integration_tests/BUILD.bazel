@@ -4,7 +4,7 @@
 
 # [START imports]
 load(
-    "@fuchsia_sdk//fuchsia:defs.bzl",
+    "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_cc_test",
     "fuchsia_component_manifest",
     "fuchsia_test_component",
@@ -24,8 +24,8 @@ fuchsia_cc_test(
         "@fuchsia_sdk//pkg/async-loop",
         "@fuchsia_sdk//pkg/async-loop-cpp",
         "@fuchsia_sdk//pkg/async-loop-default",
-        "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/component_incoming_cpp",
+        "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/syslog",
     ],
 )
@@ -54,13 +54,13 @@ fuchsia_test_component(
 fuchsia_test_package(
     name = "test_pkg",
     package_name = "echo_integration_test",
-    visibility = ["//visibility:public"],
     components = [
         "//src/routing/cpp/echo_server:echo_server_component",
     ],
     test_components = [
         ":echo_integration_test_component",
     ],
+    visibility = ["//visibility:public"],
 )
 
 # [END test_package]

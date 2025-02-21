@@ -4,7 +4,7 @@
 
 #[START imports]
 load(
-    "@fuchsia_sdk//fuchsia:defs.bzl",
+    "@rules_fuchsia//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
     "fuchsia_cc_test",
     "fuchsia_component",
@@ -51,10 +51,10 @@ fuchsia_component(
 fuchsia_package(
     name = "pkg",
     package_name = "echo-example",
-    visibility = ["//visibility:public"],
     components = [
         ":component",
     ],
+    visibility = ["//visibility:public"],
 )
 #[END echo]
 
@@ -79,9 +79,9 @@ fuchsia_cc_test(
 fuchsia_unittest_package(
     name = "test_pkg",
     package_name = "echo_unittests",
-    visibility = ["//visibility:public"],
     unit_tests = [
         ":echo_unittests",
     ],
+    visibility = ["//visibility:public"],
 )
 #[END unittest]
