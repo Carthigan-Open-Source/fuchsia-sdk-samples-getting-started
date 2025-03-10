@@ -83,7 +83,7 @@ load("@rules_fuchsia//fuchsia:deps.bzl", "register_fuchsia_sdk_toolchain")
 register_fuchsia_sdk_toolchain()
 
 load(
-    "@fuchsia_sdk//fuchsia:products.bzl",
+    "@rules_fuchsia//fuchsia:products.bzl",
     "fuchsia_products_repository",
 )
 
@@ -94,7 +94,7 @@ fuchsia_products_repository(
 )
 
 load(
-    "@fuchsia_sdk//fuchsia:clang.bzl",
+    "@rules_fuchsia//fuchsia:clang.bzl",
     "fuchsia_clang_repository",
 )
 
