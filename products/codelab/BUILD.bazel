@@ -21,7 +21,6 @@ package(default_visibility = ["//visibility:public"])
 #
 # fuchsia_product_bundle(
 #     name = "",
-#     board_name = "",
 #     main = "",
 #     product_bundle_name = "",
 #     partitions_config = "",

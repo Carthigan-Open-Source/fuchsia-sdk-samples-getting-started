@@ -29,10 +29,9 @@ genrule(
 
 fuchsia_product_bundle(
     name = "reference.vim3",
-    board_name = "vim3",
     main = "//products/reference:main.vim3",
     partitions_config = "//boards/partitions:vim3_partitions",
-    product_bundle_name = "reference",
+    product_bundle_name = "reference.vim3",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
     update_version_file = "//products/reference:version_file.txt",
@@ -47,10 +46,9 @@ fuchsia_product(
 
 fuchsia_product_bundle(
     name = "reference.x64",
-    board_name = "x64",
     main = "//products/reference:main.x64",
     partitions_config = "//boards/partitions:x64_partitions",
-    product_bundle_name = "reference",
+    product_bundle_name = "reference.x64",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
     update_version_file = "//products/reference:version_file.txt",
