@@ -11,6 +11,3 @@ build --override_fuchsia_api_level=24
 
 build --strategy=FuchsiaPmPublish=local
 build --flag_alias=publish_to=@rules_fuchsia//fuchsia:package_repo
-
-# TODO(b/389754936): Fix clang error in Fuchsia SDK
-build --cxxopt="-Wno-nontrivial-memcall"
