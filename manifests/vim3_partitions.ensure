@@ -1,3 +1,3 @@
 $ResolvedVersions vim3_partitions.resolved
 $VerifiedPlatform linux-amd64 linux-arm64 mac-amd64 windows-amd64
-fuchsia/assembly/partitions/vim3 git_revision:f62ae53c860f6d8a184fb6bfc871371847ace793
+fuchsia/assembly/partitions/vim3 git_revision:6ba9526b7b27134965428a0d0aeef6e37daf9813
