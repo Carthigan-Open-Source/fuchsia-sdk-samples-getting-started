@@ -55,7 +55,7 @@ rollers: [
       ensure_files: [
         {
           path: "manifests/bazel_sdk.ensure"
-          packages: ["fuchsia/sdk/core/fuchsia-bazel-rules/${os=linux}-${arch}"]
+          packages: ["fuchsia/sdk/core/fuchsia-bazel-rules/linux-amd64"]
         },
         {
           path: "manifests/product_bundles.ensure"
@@ -105,8 +105,7 @@ rollers: [
         {
           path: "manifests/clang.ensure"
           packages: [
-            "fuchsia/third_party/clang/${os=linux}-${arch}",
-            "fuchsia/third_party/clang/${os=mac,windows}-amd64"
+            "fuchsia/third_party/clang/linux-amd64"
           ]
         }
       ]
