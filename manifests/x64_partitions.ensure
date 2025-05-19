@@ -1,3 +1,3 @@
 $ResolvedVersions x64_partitions.resolved
 $VerifiedPlatform linux-amd64
-fuchsia/assembly/partitions/x64 git_revision:1ba57e0aad80174b140aa90665e8e99ded3f317e
+fuchsia/assembly/partitions/x64 git_revision:1530f40e0b41de057b797aeec275ea1f553fcdd7
