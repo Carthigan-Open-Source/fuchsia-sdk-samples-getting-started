@@ -23,7 +23,6 @@ package(default_visibility = ["//visibility:public"])
 #     name = "",
 #     main = "",
 #     product_bundle_name = "",
-#     partitions_config = "",
 #     repository_keys = "",
 #     update_epoch = "",
 #     update_version_file = "",

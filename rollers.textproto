@@ -70,16 +70,8 @@ rollers: [
           packages: ["fuchsia/assembly/platform/x64"]
         },
         {
-          path: "manifests/vim3_partitions.ensure"
-          packages: ["fuchsia/assembly/partitions/vim3"]
-        },
-        {
           path: "manifests/vim3.ensure"
           packages: ["fuchsia/assembly/boards/vim3"]
-        },
-        {
-          path: "manifests/x64_partitions.ensure"
-          packages: ["fuchsia/assembly/partitions/x64"]
         },
         {
           path: "manifests/x64.ensure"

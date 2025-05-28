@@ -9,7 +9,6 @@ providing:
 
 * Product configurations which describe the user experience
 * Board configurations which describe the target hardware
-* Partitions configurations which describe how to map images to physical partitions
 
 Besides providing product-specific code, product configurations can configure the
 Fuchsia platform and indicate requirements from the product. Board configurations
@@ -47,14 +46,6 @@ the [CIPD repository][CIPD]. Start by going to this CIPD link for the [boards][C
 After that, look into the `manifests` directory and `WORKSPACE.bazel` file to look at how
 to import these boards.
 
-## Choose partition configuration
-
-In the `//boards/partitions/BUILD.bazel` file, there is a Bazel rule for prebuilt
-partition configurations. Partitions are the areas in storage that can contain the
-system images. The partitions configuration indicates which partitions a specific
-system image should be flashed onto. Using this file as an example, you can choose
-one of the partitions configurations for your product.
-
 ## Specify product configuration
 
 In the `//products/reference/BUILD.bazel` there is a Bazel rule called
@@ -66,7 +57,7 @@ in the `//products/codelab/BUILD.bazel` file. See the
 
 ## Build
 
-After specifying board, partition, and product configurations, you are now ready to build
+After specifying board and product configurations, you are now ready to build
 your product with the following command.
 
 ```

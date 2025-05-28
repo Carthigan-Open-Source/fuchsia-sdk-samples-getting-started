@@ -151,21 +151,3 @@ cipd_repository(
     ensure_file = "//manifests:x64.ensure",
     exports_files = True,
 )
-
-cipd_repository(
-    name = "x64_partitions",
-    cipd_bin = "@cipd_tool//:cipd",
-    # content_root is added so that cipd does not think the directory
-    # partitions_config.json is in is the partitions config
-    content_root = "partitions",
-    ensure_file = "//manifests:x64_partitions.ensure",
-    exports_files = True,
-)
-
-cipd_repository(
-    name = "vim3_partitions",
-    cipd_bin = "@cipd_tool//:cipd",
-    content_root = "partitions",
-    ensure_file = "//manifests:vim3_partitions.ensure",
-    exports_files = True,
-)
