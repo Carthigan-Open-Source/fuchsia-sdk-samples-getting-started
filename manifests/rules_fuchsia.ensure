@@ -1,4 +1,4 @@
 $ResolvedVersions rules_fuchsia.resolved
 $VerifiedPlatform linux-amd64
-fuchsia/development/rules_fuchsia git_revision:f78e2e53e9cc489c87abdc8b0446c7c7816bad9c
+fuchsia/development/rules_fuchsia git_revision:cf01084578312f2bebecffd05e968641cccbd850
 
