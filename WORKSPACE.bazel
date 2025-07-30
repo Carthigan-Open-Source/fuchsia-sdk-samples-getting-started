@@ -41,6 +41,11 @@ host_platform_repo(
 )
 
 local_repository(
+    name = "rules_cc",
+    path = "third_party/rules_cc",
+)
+
+local_repository(
     name = "rules_license",
     path = "third_party/rules_license",
 )
@@ -120,6 +125,12 @@ configure_fuchsia_clang_host_toolchain(name = "host_clang_toolchain")
 local_repository(
     name = "com_google_googletest",
     path = "third_party/googletest",
+)
+
+# protobuf
+local_repository(
+    name = "com_google_protobuf",
+    path = "third_party/protobuf",
 )
 
 # Platform Artifacts that are used to build products
