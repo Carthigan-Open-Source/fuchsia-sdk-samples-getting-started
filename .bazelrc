@@ -7,7 +7,7 @@ build --spawn_strategy=standalone
 
 build --copt=-ffunction-sections
 build --copt=-fdata-sections
-build --override_fuchsia_api_level=26
+build --override_fuchsia_api_level=28
 
 build --strategy=FuchsiaPmPublish=local
 build --flag_alias=publish_to=@rules_fuchsia//fuchsia:package_repo
