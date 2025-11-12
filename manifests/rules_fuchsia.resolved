@@ -2,5 +2,5 @@
 # Do not modify manually. All changes will be overwritten.
 
 fuchsia/development/rules_fuchsia
-	git_revision:7eac507047e73584b3c1affce98322701569b4a9
+	git_revision:72f1a6689e066fdebc9e29a2d2612d5f86cb94d8
 	-G_tHQIUaeGFCWyEfC9yEyBEmQDf5zosbgXtPWi6-BAC
