@@ -18,7 +18,7 @@ fuchsia_cc_binary(
         "main.cc",
     ],
     deps = [
-        "//src/routing/fidl:examples.routing.echo.fidl_cc",
+        "//src/routing/fidl:examples.routing.echo_cpp",
         "@fuchsia_sdk//pkg/async-default",
         "@fuchsia_sdk//pkg/async-loop",
         "@fuchsia_sdk//pkg/async-loop-cpp",
