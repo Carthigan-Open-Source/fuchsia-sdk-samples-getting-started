@@ -8,7 +8,7 @@
 #include <lib/async-loop/default.h>
 #include <lib/component/outgoing/cpp/outgoing_directory.h>
 #include <lib/inspect/component/cpp/component.h>
-#include <lib/syslog/global.h>
+#include <lib/syslog/cpp/macros.h>
 // [END imports]
 
 // [START handler]
@@ -31,10 +31,11 @@ public:
     }
     if (info.is_peer_closed()) {
       // The peer (the client) closed their endpoint.
-      FX_LOG(DEBUG, "echo_server", "Client disconnected.");
+      FX_LOGST(DEBUG, "echo_server") << "Client disconnected.";
     } else {
       // Treat other unbind causes as errors.
-      FX_LOGF(ERROR, "echo_server", "Server error: %s", info.status_string());
+      FX_LOGST(ERROR, "echo_server")
+          << "Server error: " << info.status_string();
     }
   }
 };
@@ -56,15 +57,15 @@ int main(int argc, const char **argv) {
   zx::result result = outgoing.AddProtocol<examples_routing_echo::Echo>(
       std::move(echo_instance));
   if (result.is_error()) {
-    FX_LOGF(ERROR, "echo_server", "Failed to add Echo protocol: %s",
-            result.status_string());
+    FX_LOGST(ERROR, "echo_server")
+        << "Failed to add Echo protocol: " << result.status_string();
     return -1;
   }
 
   result = outgoing.ServeFromStartupInfo();
   if (result.is_error()) {
-    FX_LOGF(ERROR, "echo_server", "Failed to serve outgoing directory: %s",
-            result.status_string());
+    FX_LOGST(ERROR, "echo_server")
+        << "Failed to serve outgoing directory: " << result.status_string();
     return -1;
   }
 

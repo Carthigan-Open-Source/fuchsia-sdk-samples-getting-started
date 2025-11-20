@@ -26,7 +26,7 @@ fuchsia_cc_binary(
     deps = [] + fuchsia_select({
         "@platforms//os:fuchsia": [
             "@fuchsia_sdk//pkg/fdio",
-            "@fuchsia_sdk//pkg/syslog",
+            "@fuchsia_sdk//pkg/syslog_cpp",
         ],
     }),
 )

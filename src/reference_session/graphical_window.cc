@@ -10,8 +10,7 @@
 #include <lib/fidl/cpp/interface_ptr.h>
 #include <lib/fidl/cpp/wire/internal/thenable.h>
 #include <lib/sys/cpp/component_context.h>
-#include <lib/syslog/global.h>
-#include <lib/syslog/logger.h>
+#include <lib/syslog/cpp/macros.h>
 #include <lib/ui/scenic/cpp/view_creation_tokens.h>
 #include <lib/ui/scenic/cpp/view_identity.h>
 #include <zircon/rights.h>
@@ -35,29 +34,28 @@ GraphicalWindow::GraphicalWindow(async_dispatcher_t *dispatcher)
   auto graphical_client_end =
       component::Connect<fuchsia_element::GraphicalPresenter>();
   if (graphical_client_end.is_error()) {
-    FX_LOGF(ERROR, "kLogTag",
-            "Unable to connect to fuchsia_element::Presenter protocol: %s",
-            graphical_client_end.status_string());
+    FX_LOGST(ERROR, kLogTag)
+        << "Unable to connect to fuchsia_element::Presenter protocol: "
+        << graphical_client_end.status_string();
   }
 
   presenter_.Bind(std::move(*graphical_client_end), dispatcher_);
-  FX_LOG(INFO, kLogTag, "Presenter Binded");
+  FX_LOGST(INFO, kLogTag) << "Presenter Binded";
 
   auto flatland_client_end =
       component::Connect<fuchsia_ui_composition::Flatland>();
   if (flatland_client_end.is_error()) {
-    FX_LOGF(
-        ERROR, kLogTag,
-        "Unable to connect to fuchsia_ui_composition::Flatland protocol: %s",
-        flatland_client_end.status_string());
+    FX_LOGST(ERROR, kLogTag)
+        << "Unable to connect to fuchsia_ui_composition::Flatland protocol: "
+        << flatland_client_end.status_string();
   }
 
   flatland_.Bind(std::move(*flatland_client_end), dispatcher_);
-  FX_LOG(INFO, kLogTag, "Connected to Flatland");
+  FX_LOGST(INFO, kLogTag) << "Connected to Flatland";
 }
 
 void GraphicalWindow::CreateView() {
-  FX_LOG(INFO, kLogTag, "Creating View...");
+  FX_LOGST(INFO, kLogTag) << "Creating View...";
 
   // Creating Flatland View
   auto [view_token, parent_viewport_token] =
@@ -67,7 +65,7 @@ void GraphicalWindow::CreateView() {
   view_spec.viewport_creation_token(fuchsia_ui_views::ViewportCreationToken(
       std::move(parent_viewport_token.value)));
 
-  FX_LOG(INFO, kLogTag, "View Creation Token Created");
+  FX_LOGST(INFO, kLogTag) << "View Creation Token Created";
 
   auto parent_viewport_watcher_endpoints =
       fidl::CreateEndpoints<fuchsia_ui_composition::ParentViewportWatcher>();
@@ -83,26 +81,27 @@ void GraphicalWindow::CreateView() {
                               .parent_viewport_watcher = std::move(
                                   parent_viewport_watcher_server_end)}});
   if (create.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to run Create View: %s",
-            create.error_value().status_string());
+    FX_LOGST(ERROR, kLogTag)
+        << "Unable to run Create View: " << create.error_value();
   }
-  FX_LOG(INFO, kLogTag, "View Created");
+  FX_LOGST(INFO, kLogTag) << "View Created";
 
   auto present_flatland =
       flatland_->Present(fuchsia_ui_composition::PresentArgs{});
   if (present_flatland.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to present Flatland: %s",
-            present_flatland.error_value().status_string());
+    FX_LOGST(ERROR, kLogTag)
+        << "Unable to present Flatland: " << present_flatland.error_value();
   }
 
   // Attach View to Parent
   presenter_->PresentView({{.view_spec = std::move(view_spec)}})
       .Then([](auto result) {
         if (result.is_error()) {
-          FX_LOGF(ERROR, kLogTag, "PresentView failed:");
+          FX_LOGST(ERROR, kLogTag)
+              << "PresentView failed: " << result.error_value();
         }
       });
-  FX_LOG(INFO, kLogTag, "View Presented!");
+  FX_LOGST(INFO, kLogTag) << "View Presented!";
 
   // Gets size of emulator window and draws square
   GetLayout();
@@ -119,13 +118,13 @@ void GraphicalWindow::OnGetLayout(
         &result) {
   // Get terminal window size
   if (result.is_ok()) {
-    FX_LOGF(INFO, kLogTag, "Layout Received: ");
+    FX_LOGST(INFO, kLogTag) << "Layout Received: ";
     int32_t windowWidth =
         static_cast<int32_t>(result->info().logical_size()->width());
     int32_t windowHeight =
         static_cast<int32_t>(result->info().logical_size()->height());
-    FX_LOGF(INFO, kLogTag, "Width: %d", windowWidth);
-    FX_LOGF(INFO, kLogTag, "Height: %d", windowHeight);
+    FX_LOGST(INFO, kLogTag) << "Width: " << windowWidth;
+    FX_LOGST(INFO, kLogTag) << "Height: " << windowHeight;
 
     DrawSquare(windowWidth, windowHeight,
                static_cast<uint32_t>(windowWidth / 5));
@@ -141,17 +140,17 @@ void GraphicalWindow::DrawSquare(int32_t window_width, int32_t window_height,
   auto create_transform = flatland_->CreateTransform(
       fuchsia_ui_composition::TransformId({.value = kRootTransformId}));
   if (create_transform.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to run Create Transform: %s",
-            create_transform.error_value().status_string());
+    FX_LOGST(ERROR, kLogTag)
+        << "Unable to run Create Transform: " << create_transform.error_value();
   };
 
   auto root_transform = flatland_->SetRootTransform(
       fuchsia_ui_composition::TransformId({.value = kRootTransformId}));
   if (root_transform.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to run Root Transform: %s",
-            root_transform.error_value().status_string());
+    FX_LOGST(ERROR, kLogTag)
+        << "Unable to run Root Transform: " << root_transform.error_value();
   };
-  FX_LOG(INFO, kLogTag, "Transform Created");
+  FX_LOGST(INFO, kLogTag) << "Transform Created";
 
   // Move square towards middle of terminal window
   auto set_region = flatland_->SetTranslation(
@@ -160,14 +159,14 @@ void GraphicalWindow::DrawSquare(int32_t window_width, int32_t window_height,
         static_cast<int32_t>((window_height / 2) - (square_size / 2))}});
 
   if (set_region.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to Set Region");
+    FX_LOGST(ERROR, kLogTag) << "Unable to Set Region";
   };
-  FX_LOG(INFO, kLogTag, "Square Translation Set");
+  FX_LOGST(INFO, kLogTag) << "Square Translation Set";
 
   // Create Square
   auto create_rect = flatland_->CreateFilledRect(kFilledRectId);
   if (create_rect.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to Create Rectangle");
+    FX_LOGST(ERROR, kLogTag) << "Unable to Create Rectangle";
   };
 
   // Here, you can change the color of the rectangle! Change the color of the
@@ -183,7 +182,7 @@ void GraphicalWindow::DrawSquare(int32_t window_width, int32_t window_height,
                                 {1, 0, 1, 1} /* The color fuchsia*/,
                                 {square_size, square_size} /* size */}});
   if (set_fill.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to Set Solid Fill");
+    FX_LOGST(ERROR, kLogTag) << "Unable to Set Solid Fill";
   };
 
   // Set Content and Present
@@ -191,15 +190,15 @@ void GraphicalWindow::DrawSquare(int32_t window_width, int32_t window_height,
       {{fuchsia_ui_composition::TransformId({.value = kRootTransformId}),
         kFilledRectId}});
   if (set_content.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to Set Content");
+    FX_LOGST(ERROR, kLogTag) << "Unable to Set Content";
   };
-  FX_LOG(INFO, kLogTag, "Content Created");
+  FX_LOGST(INFO, kLogTag) << "Content Created";
 
   auto present_flatland =
       flatland_->Present(fuchsia_ui_composition::PresentArgs{});
   if (present_flatland.is_error()) {
-    FX_LOGF(ERROR, kLogTag, "Unable to present Flatland: %s",
-            present_flatland.error_value().status_string());
+    FX_LOGST(ERROR, kLogTag)
+        << "Unable to present Flatland: " << present_flatland.error_value();
   }
-  FX_LOG(INFO, kLogTag, "View Presented!");
+  FX_LOGST(INFO, kLogTag) << "View Presented!";
 }

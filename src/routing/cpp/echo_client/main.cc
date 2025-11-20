@@ -5,7 +5,7 @@
 // [START imports]
 #include <fidl/examples.routing.echo/cpp/fidl.h>
 #include <lib/component/incoming/cpp/protocol.h>
-#include <lib/syslog/global.h>
+#include <lib/syslog/cpp/macros.h>
 
 #include <cstdlib>
 #include <iostream>
@@ -20,8 +20,8 @@ int main(int argc, const char *argv[], char *envp[]) {
   // Connect to FIDL protocol
   zx::result client_end = component::Connect<examples_routing_echo::Echo>();
   if (!client_end.is_ok()) {
-    FX_LOGF(ERROR, "echo_client", "Error connecting to Echo protocol: %s",
-            client_end.status_string());
+    FX_LOGST(ERROR, "echo_client")
+        << "Error connecting to Echo protocol: " << client_end.status_string();
     return -1;
   }
   fidl::SyncClient client{std::move(*client_end)};
@@ -33,9 +33,9 @@ int main(int argc, const char *argv[], char *envp[]) {
 
     auto response = result->response();
     if (!response.has_value()) {
-      FX_LOG(INFO, "echo_client", "echo_string got empty result");
+      FX_LOGST(INFO, "echo_client") << "echo_string got empty result";
     } else {
-      FX_LOGF(INFO, "echo_client", "Server response: %s", response->c_str());
+      FX_LOGST(INFO, "echo_client") << "Server response: " << response->c_str();
     }
   }
 

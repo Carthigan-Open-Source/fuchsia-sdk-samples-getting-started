@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // [START imports]
-#include <lib/syslog/global.h>
+#include <lib/syslog/cpp/macros.h>
 
 #include <cstdlib>
 #include <iostream>
@@ -28,7 +28,7 @@ int main(int argc, const char *argv[], char *envp[]) {
   }
 
   // Print a greeting to syslog
-  FX_LOGF(INFO, "echo", "Hello, %s!", echo::greeting(arguments).c_str());
+  FX_LOGST(INFO, "echo") << "Hello, " << echo::greeting(arguments) << "!";
   return 0;
 }
 // [END main]
