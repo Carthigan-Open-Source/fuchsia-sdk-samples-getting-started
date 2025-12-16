@@ -1,3 +1,3 @@
 $ResolvedVersions vim3.resolved
 $VerifiedPlatform linux-amd64
-fuchsia/assembly/boards/vim3 git_revision:dd851245b73afcadba79c70b0a4a876e69b5043b
+fuchsia/assembly/boards/vim3 git_revision:6bc60404962a1e539ba3b4682ece055c83e8bc85
