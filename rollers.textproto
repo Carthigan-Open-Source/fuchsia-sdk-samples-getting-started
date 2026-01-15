@@ -23,26 +23,7 @@ rollers: [
   },
   {
     submodule: {
-      path: "third_party/platforms"
-      ref: "refs/heads/upstream/main"
-    }
-    notify_emails: [
-        "fuchsia-sdk-experiences+notify@google.com",
-        "software-assembly-notify@google.com"
-    ]
-  },
-  {
-    submodule: {
       path: "third_party/rules_license"
-    }
-    notify_emails: [
-        "fuchsia-sdk-experiences+notify@google.com",
-        "software-assembly-notify@google.com"
-    ]
-  },
-  {
-    submodule: {
-      path: "third_party/rules_python"
     }
     notify_emails: [
         "fuchsia-sdk-experiences+notify@google.com",
@@ -96,9 +77,7 @@ rollers: [
       ensure_files: [
         {
           path: "manifests/clang.ensure"
-          packages: [
-            "fuchsia/third_party/clang/linux-amd64"
-          ]
+          packages: ["fuchsia/third_party/clang/${os=linux}-${arch}"]
         }
       ]
       tag: "git_revision"
