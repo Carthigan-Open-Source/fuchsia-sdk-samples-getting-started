@@ -2,5 +2,5 @@
 # Do not modify manually. All changes will be overwritten.
 
 fuchsia/assembly/boards/x64
-	git_revision:efdfee563e02e4110a339c759e531a4a85fa8dc9
-	-Y3N4aZUXUXy7gS-aKzWvo1F4nLTSG3i4XlcsK3y5OMC
+	git_revision:ac010d0ef7ee1ea3a03b0a48463a78bd449f8900
+	rC6LNxmKEt4-PzQnXNGQBaRmvzJ9GwkFR8MkoWb9OsMC
