@@ -1,3 +1,3 @@
 $ResolvedVersions x64.resolved
 $VerifiedPlatform linux-amd64
-fuchsia/assembly/boards/x64 git_revision:355b1464f2c6b176d9a933677e3f72d2a230b046
+fuchsia/assembly/boards/x64 git_revision:d1586fafa18d6ca4e40a08f65cae117677b04630
