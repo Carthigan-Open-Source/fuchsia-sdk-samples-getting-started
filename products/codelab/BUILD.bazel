@@ -25,7 +25,6 @@ package(default_visibility = ["//visibility:public"])
 #     product_bundle_name = "",
 #     repository_keys = "",
 #     update_epoch = "",
-#     update_version_file = "",
 #     // Virtual devices is only needed for emulating a single device
 #     virtual_devices = [
 #         "",

@@ -22,7 +22,7 @@ fuchsia_product(
 )
 
 genrule(
-    name = "update_version_file",
+    name = "version_file",
     outs = ["version_file.txt"],
     cmd = "date +%s > $@",
 )
@@ -33,7 +33,6 @@ fuchsia_product_bundle(
     product_bundle_name = "reference.vim3",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
-    update_version_file = "//products/reference:version_file.txt",
 )
 
 fuchsia_product(
@@ -49,7 +48,6 @@ fuchsia_product_bundle(
     product_bundle_name = "reference.x64",
     repository_keys = "//products/reference/keys",
     update_epoch = "1",
-    update_version_file = "//products/reference:version_file.txt",
     virtual_devices = [
         "//products/reference:reference_virtual_device",
     ],
@@ -88,12 +86,14 @@ fuchsia_product_configuration(
     name = "product_configuration_arm64",
     base_packages = ["//src/reference_session:reference_session_pkg_arm64"],
     product_config_json = _reference_product_config,
+    version_file = ":version_file.txt",
 )
 
 fuchsia_product_configuration(
     name = "product_configuration_x64",
     base_packages = ["//src/reference_session:reference_session_pkg_x64"],
     product_config_json = _reference_product_config,
+    version_file = ":version_file.txt",
 )
 
 fuchsia_virtual_device(
