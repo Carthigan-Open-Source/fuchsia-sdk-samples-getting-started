@@ -20,7 +20,6 @@ fuchsia_component_manifest(
 
 fuchsia_component(
     name = "echo_realm",
-    component_name = "echo_realm",
     manifest = ":manifest",
 )
 # [END component]

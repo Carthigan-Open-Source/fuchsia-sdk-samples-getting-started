@@ -42,7 +42,6 @@ fuchsia_component_manifest(
 
 fuchsia_component(
     name = "component",
-    component_name = "echo",
     manifest = ":manifest",
     visibility = ["//visibility:public"],
     deps = [":echo_example"],
@@ -71,7 +70,6 @@ fuchsia_cc_test(
     deps = ["@com_google_googletest//:gtest_main"] + fuchsia_select({
         "@platforms//os:fuchsia": [
             "@fuchsia_sdk//pkg/fdio",
-            "@fuchsia_sdk//pkg/syslog",
         ],
     }),
 )

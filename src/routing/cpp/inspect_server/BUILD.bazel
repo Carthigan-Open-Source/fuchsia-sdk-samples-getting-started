@@ -44,7 +44,6 @@ fuchsia_component_manifest(
 
 fuchsia_component(
     name = "inspect_server_component",
-    component_name = "inspect_server_component",
     manifest = ":manifest",
     visibility = ["//visibility:public"],
     deps = [

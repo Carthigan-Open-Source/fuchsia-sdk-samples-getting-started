@@ -26,7 +26,6 @@ fuchsia_cc_test(
         "@fuchsia_sdk//pkg/async-loop-default",
         "@fuchsia_sdk//pkg/component_incoming_cpp",
         "@fuchsia_sdk//pkg/fdio",
-        "@fuchsia_sdk//pkg/syslog",
     ],
 )
 # [END cc_test]
