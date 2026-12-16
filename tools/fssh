@@ -1,0 +1,4 @@
+#!/bin/bash
+
+# TODO: Fix up fxb/114878 and then change back to a symlink
+"$($(dirname "${BASH_SOURCE[0]}")/bazel info output_base)/external/fuchsia_sdk/tools/x64/fssh" "$@"
